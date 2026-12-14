@@ -1,0 +1,8 @@
+# Generated from MAIN_TBL; SQL adapters remain configurable per dataset.
+outputs:
+  - dataset: IndexPrice/Ask_Price
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: IndexPrice/Last_Price
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: IndexPrice/Low_Price
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql

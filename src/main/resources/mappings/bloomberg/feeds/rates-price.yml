@@ -1,0 +1,4 @@
+# Generated from MAIN_TBL; SQL adapters remain configurable per dataset.
+outputs:
+  - dataset: RatePrice/Last_Price
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql

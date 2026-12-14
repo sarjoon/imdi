@@ -1,0 +1,54 @@
+# Generated from MAIN_TBL; SQL adapters remain configurable per dataset.
+outputs:
+  - dataset: BondBasic/Basic_Fixed_Income
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Floating_Condition
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Interest_Schedule
+    enabled: false
+    reason: "Unresolved workbook target/format at MAIN_TBL rows 86, 87, 88, 89, 90, 91, 92"
+  - dataset: BondBasic/Notepad
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Notepad_PricingSrc
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Synonym_BB_Unique
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Synonym_CUSIP
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Synonym_ISIN
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondBasic/Synonym_SEDOL
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondIssuer/Issuer
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_Fitch_LT_ID
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_Fitch_Long
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_MDY_FLT_BD
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_MDY_LT_STD
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_MDY_SU_Debt
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_Moody_Issuer
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_Moody_LT
+    enabled: false
+    reason: "Unresolved workbook target/format at MAIN_TBL rows 295"
+  - dataset: BondRating/Rating_Moody_Long
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_SP_LT_FC_IC
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondRating/Rating_SP_Long
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondSector/Sector_Atr_Grp_Lv2
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondSector/Sector_Attr_Ind_Sub
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondSector/Sector_Attr_Is_Ind
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondSector/Sector_Attrib_Group
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: BondSector/Sector_Attrib_Sector
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql

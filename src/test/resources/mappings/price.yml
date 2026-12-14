@@ -1,0 +1,7 @@
+fields:
+  identifier: _identifier
+  currency: CRNCY
+  price:
+    source: PX_ASK
+    type: DECIMAL
+    null-values: ["", "N.A.", "NA"]

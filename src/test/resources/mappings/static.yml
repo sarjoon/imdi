@@ -1,0 +1,4 @@
+fields:
+  identifier: _identifier
+  name: NAME
+  currency: CRNCY

@@ -1,0 +1,26 @@
+# Generated from MAIN_TBL; SQL adapters remain configurable per dataset.
+outputs:
+  - dataset: StockBasic/Basic_Stock
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: StockBasic/Dividend_History
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: StockBasic/Notepad
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: StockBasic/Synonym_BB_Unique
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: StockBasic/Synonym_CUSIP
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: StockBasic/Synonym_ISIN
+    insert-sql: classpath:sql/insert/transformed-record-insert.sql
+  - dataset: StockIssuer/Issuer
+    enabled: false
+    reason: "Unresolved workbook target/format at MAIN_TBL rows 735"
+  - dataset: StockSector/Sector_Atr_Grp_Lv2
+    enabled: false
+    reason: "Unresolved workbook target/format at MAIN_TBL rows 769"
+  - dataset: StockSector/Sector_Attrib_Group
+    enabled: false
+    reason: "Unresolved workbook target/format at MAIN_TBL rows 773"
+  - dataset: StockSector/Sector_Attrib_Sector
+    enabled: false
+    reason: "Unresolved workbook target/format at MAIN_TBL rows 777"

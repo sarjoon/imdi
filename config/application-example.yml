@@ -1,0 +1,224 @@
+# Deployment configuration. Replace source SQL templates and target adapters with actual TAP SQL.
+# Each output manifest is independently editable; classpath: and external file: resources are supported.
+imdi:
+  feeds:
+    bonds-price-us:
+      product: Bonds
+      data-type: Price
+      market: US
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/bonds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/bonds-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    bonds-price-ap:
+      product: Bonds
+      data-type: Price
+      market: AP
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/bonds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/bonds-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    bonds-price-eu:
+      product: Bonds
+      data-type: Price
+      market: EU
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/bonds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/bonds-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    bonds-static-us:
+      product: Bonds
+      data-type: Static
+      market: US
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/bonds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/bonds-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    bonds-static-ap:
+      product: Bonds
+      data-type: Static
+      market: AP
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/bonds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/bonds-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    bonds-static-eu:
+      product: Bonds
+      data-type: Static
+      market: EU
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/bonds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/bonds-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    equity-price-us:
+      product: Equity
+      data-type: Price
+      market: US
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/equity-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    equity-price-ap:
+      product: Equity
+      data-type: Price
+      market: AP
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/equity-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    equity-price-eu:
+      product: Equity
+      data-type: Price
+      market: EU
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/equity-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    equity-static-us:
+      product: Equity
+      data-type: Static
+      market: US
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/equity-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    equity-static-ap:
+      product: Equity
+      data-type: Static
+      market: AP
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/equity-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    equity-static-eu:
+      product: Equity
+      data-type: Static
+      market: EU
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/equity-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    funds-price-us:
+      product: Funds
+      data-type: Price
+      market: US
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/funds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/funds-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    funds-price-ap:
+      product: Funds
+      data-type: Price
+      market: AP
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/funds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/funds-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    funds-price-eu:
+      product: Funds
+      data-type: Price
+      market: EU
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/funds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/funds-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    funds-static-us:
+      product: Funds
+      data-type: Static
+      market: US
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/funds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/funds-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    funds-static-ap:
+      product: Funds
+      data-type: Static
+      market: AP
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/funds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/funds-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    funds-static-eu:
+      product: Funds
+      data-type: Static
+      market: EU
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/funds-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/funds-static.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    index-price:
+      product: Index
+      data-type: Price
+      market: NA
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/index-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/index-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound
+    rates-price:
+      product: Rates
+      data-type: Price
+      market: NA
+      transformation: WORKBOOK
+      select-sql: classpath:sql/source/rates-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      outputs-file: classpath:mappings/bloomberg/feeds/rates-price.yml
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+      outbound: ./work/outbound
+      inbound: ./work/inbound

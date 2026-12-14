@@ -1,0 +1,21 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    url: ${IMDI_DB_URL}
+    username: ${IMDI_DB_USER}
+    password: ${IMDI_DB_PASSWORD}
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
+  sql:
+    init:
+      mode: never
+imdi:
+  time-zone: ${IMDI_TIME_ZONE:Asia/Singapore}
+  outbound: ${IMDI_OUTBOUND:./work/outbound}
+  batch-size: 500
+  # Feed definitions and real TAP SQL are supplied by external deployment YAML.
+  feeds: {}
