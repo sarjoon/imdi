@@ -12,7 +12,9 @@ public final class WorkbookCatalog {
         public final int row;
         public final String batch, dataset, field, source, format, defaultValue, lookup;
         public final String bulkNumber, bulkFormat, entity, attribute, status, description;
-        Rule(Map<?, ?> value) {
+        private final String sheet;
+        Rule(Map<?, ?> value, String sheet) {
+            this.sheet = sheet;
             row = Integer.parseInt(text(value, "row"));
             batch = text(value, "batch"); dataset = text(value, "dataset");
             field = text(value, "field"); source = text(value, "source");
@@ -23,7 +25,7 @@ public final class WorkbookCatalog {
             description = text(value, "rule");
         }
         public boolean mapped() { return status.equals("MAPPED"); }
-        public String location() { return "MAIN_TBL row " + row + " (" + batch + "/" + dataset + "/" + field + ")"; }
+        public String location() { return sheet + " row " + row + " (" + batch + "/" + dataset + "/" + field + ")"; }
     }
     private final Map<String, List<Rule>> datasets;
     private final Map<String, Map<String, String>> lookups;
@@ -36,9 +38,11 @@ public final class WorkbookCatalog {
         Object loaded = new Yaml(new SafeConstructor(options)).load(input);
         if (!(loaded instanceof Map)) throw new IllegalArgumentException("Invalid workbook catalog");
         Map<?, ?> document = (Map<?, ?>) loaded;
+        String sheet = document.get("source") instanceof Map
+                ? text((Map<?, ?>) document.get("source"), "rulesSheet") : "MAIN_TBL";
         Map<String, List<Rule>> groups = new LinkedHashMap<>();
         for (Object raw : (List<?>) document.get("rules")) {
-            Rule rule = new Rule((Map<?, ?>) raw);
+            Rule rule = new Rule((Map<?, ?>) raw, sheet);
             groups.computeIfAbsent(rule.batch + "/" + rule.dataset, key -> new ArrayList<>()).add(rule);
         }
         Map<String, Map<String, String>> lookups = new LinkedHashMap<>();

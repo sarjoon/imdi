@@ -16,11 +16,17 @@ public final class WorkbookTransformer {
         public final String instrumentCode;
         public final LocalDate processingDate;
         public final Set<String> nullValues;
+        public final Set<String> requestedFields;
         public Context(String instrumentCode, LocalDate processingDate, Collection<String> nullValues) {
+            this(instrumentCode, processingDate, nullValues, null);
+        }
+        public Context(String instrumentCode, LocalDate processingDate, Collection<String> nullValues,
+                       Set<String> requestedFields) {
             if (instrumentCode == null || instrumentCode.isBlank()) throw new IllegalArgumentException("Existing instrument code is required");
             this.instrumentCode = instrumentCode;
             this.processingDate = Objects.requireNonNull(processingDate);
             this.nullValues = new HashSet<>(nullValues);
+            this.requestedFields = requestedFields == null ? null : Set.copyOf(requestedFields);
         }
     }
     private final WorkbookCatalog catalog;
@@ -76,6 +82,12 @@ public final class WorkbookTransformer {
     public Object evaluateField(String dataset, String field, Map<String, String> source, Context context) {
         return new Evaluator(catalog.rules(dataset), source, context, Map.of(), 0).field(field);
     }
+    /** File output evaluates only configured destination fields, including legacy helper rules. */
+    public Object evaluateFileField(String dataset, String field, Map<String, String> source, Context context) {
+        try { return evaluateField(dataset, field, source, context); }
+        catch (MissingSource e) { return "KEEP_DV"; }
+    }
+    private static final class MissingSource extends IllegalArgumentException { }
     public static String parameter(String value) { return value.replaceAll("[^A-Za-z0-9_]", "_"); }
 
     private final class Evaluator {
@@ -101,7 +113,8 @@ public final class WorkbookTransformer {
                 Object result = evaluate(rule);
                 cache.put(name, result);
                 return result;
-            } catch (RuntimeException e) { throw failure(rule, "Transformation failed", e); }
+            } catch (MissingSource e) { throw e; }
+            catch (RuntimeException e) { throw failure(rule, "Transformation failed", e); }
             finally { evaluating.remove(name); }
         }
         Object evaluate(WorkbookCatalog.Rule rule) {
@@ -128,7 +141,9 @@ public final class WorkbookTransformer {
             switch (rule.source) {
                 case "OR":
                     for (String argument : arguments) {
-                        Object value = operand(argument);
+                        Object value;
+                        try { value = operand(argument); }
+                        catch (MissingSource e) { continue; }
                         if (value != null && !value.toString().isBlank()) return value;
                     }
                     return null;
@@ -171,6 +186,7 @@ public final class WorkbookTransformer {
     }
     private static String raw(WorkbookCatalog.Rule rule, Map<String, String> source, Context context) {
         if (rule.source.equals("1") && rule.field.equals("identifier")) return context.instrumentCode;
+        if (context.requestedFields != null && !context.requestedFields.contains(rule.source)) throw new MissingSource();
         if (!source.containsKey(rule.source)) throw failure(rule, "Required Bloomberg field is missing: " + rule.source, null);
         return clean(source.get(rule.source), context);
     }

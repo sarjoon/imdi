@@ -1,0 +1,45 @@
+# FILE mode replaces business INSERTs. Source and identifier lookup SQL must be configured for TAP.
+imdi:
+  feeds:
+    equity-price-us:
+      product: Equity
+      data-type: Price
+      market: US
+      transformation: FILE
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv
+      file-layout: classpath:mappings/bloomberg/files/equity-price.yml
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      result-folder: ./work/results
+      inbound: ./work/inbound
+      outbound: ./work/outbound
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+    equity-price-ap:
+      product: Equity
+      data-type: Price
+      market: AP
+      transformation: FILE
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv
+      file-layout: classpath:mappings/bloomberg/files/equity-price.yml
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      result-folder: ./work/results
+      inbound: ./work/inbound
+      outbound: ./work/outbound
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
+    equity-price-eu:
+      product: Equity
+      data-type: Price
+      market: EU
+      transformation: FILE
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv
+      file-layout: classpath:mappings/bloomberg/files/equity-price.yml
+      select-sql: classpath:sql/source/equity-select.sql
+      instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
+      result-folder: ./work/results
+      inbound: ./work/inbound
+      outbound: ./work/outbound
+      null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]

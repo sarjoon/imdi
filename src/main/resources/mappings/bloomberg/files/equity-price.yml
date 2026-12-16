@@ -1,0 +1,137 @@
+# Sample-confirmed layouts. Stock Ask Price explicitly reuses Main BondPrice/Ask_Price rules.
+outputs:
+  - dataset: BondPrice/Ask_Price
+    filename: stock-ask-price.output
+    entity: instr_price
+    exchange-codification: true
+    attributes:
+      currency: currency
+      instr: identifier
+      market_third: stockExchange
+      DISCARD: "=KEEP_DV"
+      quote_d: quotationDate
+      quote_n: value
+      term_type: "=KEEP_DV"
+      third: provider
+      type: valueType
+  - dataset: StockChrono/Chrono_Alpha
+    filename: Chrono_Alpha.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-1"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_AvgDVTrd3M
+    filename: Chrono_AvgDVTrd3M.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-253"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_AvgDVTrd6M
+    filename: Chrono_AvgDVTrd6M.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-252"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_AvgVol3Mth
+    filename: Chrono_AvgVol3Mth.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-251"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_AvgVol6Mth
+    filename: Chrono_AvgVol6Mth.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-250"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_Beta
+    filename: Chrono_Beta.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-3"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_DivYield
+    filename: Chrono_DivYield.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-24"
+    enabled: false # Shares nature 24 with IndGrossYield; DIVIDEND_YIELD is absent from field list.
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_IndGrossYield
+    filename: Chrono_IndGrossYield.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-24"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_MarketCap
+    filename: Chrono_MarketCap.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-157"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value
+  - dataset: StockChrono/Chrono_NoShares
+    filename: Chrono_NoShares.output
+    entity: instr_chrono
+    destination-key: "stock-chrono-5"
+    attributes:
+      currency: currency
+      instr: identifier
+      nature_e: dataNature
+      sub_nat_type: "=KEEP_DV"
+      third_party: provider
+      validity_d: validity
+      value_n: value

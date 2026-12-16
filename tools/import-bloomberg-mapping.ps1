@@ -1,5 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$Workbook,
+    [switch]$FirstSheet,
     [string]$Output = (Join-Path $PSScriptRoot '../src/main/resources/mappings/bloomberg/catalog.json')
 )
 $ErrorActionPreference = 'Stop'
@@ -24,13 +25,22 @@ try {
             $values
         }
     }
-    $rules = @(foreach ($row in Read-Rows 2) {
+    $sheetNumber = if ($FirstSheet) { 1 } else { 2 }
+    $rules = @(foreach ($row in Read-Rows $sheetNumber) {
         if ($row.row -eq 1) { continue }
+        if ($FirstSheet) {
+            if (!$row.C -or !$row.B -or !$row.D) { continue }
+            $row = @{row=$row.row; C=$row.C; D=$row.B; E=$row.D; F=$row.E; G=$row.H;
+                H=$row.I; I=$row.J; J=$row.K; K=$row.L; L=$row.M; M=$row.N; O=$row.O;
+                R=$row.P; S=$row.Q; U=$row.R}
+        }
         $status = if ($row.U -match 'TBD|Unresolved' -or $row.R -eq 'TBD' -or $row.S -eq 'TBD') { 'UNRESOLVED' }
             elseif ($row.M -eq '0') { 'HELPER' }
             elseif ($row.S -match '(?i)discard|not used|not available|used in') { 'OMITTED' }
             elseif ($row.R -match '^[A-Za-z_][A-Za-z_0-9]*$' -and $row.S -match '^[A-Za-z_][A-Za-z_0-9.]*$') { 'MAPPED' }
             else { 'UNRESOLVED' }
+        # FILE mode resolves identifiers through the configured SELECT, as shown by the sample instr column.
+        if ($FirstSheet -and $row.E -eq 'identifier' -and $row.F -eq '1') { $status = 'MAPPED' }
         [ordered]@{
             row=$row.row; batch=$row.C; dataset=$row.D; field=$row.E; source=$row.F;
             format=$row.G; default=$row.H; lookup=$row.I; bulkNumber=$row.J;
@@ -45,7 +55,7 @@ try {
     })
     $formats = @(foreach ($row in Read-Rows 5) { [ordered]@{code=$row.B;name=$row.C;description=$row.D} })
     $catalog = [ordered]@{
-        source=[ordered]@{file=[IO.Path]::GetFileName($Workbook);sha256=(Get-FileHash -LiteralPath $Workbook -Algorithm SHA256).Hash;rulesSheet='MAIN_TBL';lookupSheet='A.1 Lookuptable';formatSheet='A.2 FieldDefinitionFormat'}
+        source=[ordered]@{file=[IO.Path]::GetFileName($Workbook);sha256=(Get-FileHash -LiteralPath $Workbook -Algorithm SHA256).Hash;rulesSheet=$(if ($FirstSheet) {'Main'} else {'MAIN_TBL'});lookupSheet='A.1 Lookuptable';formatSheet='A.2 FieldDefinitionFormat'}
         rules=$rules;lookups=$lookups;formats=$formats
     }
     $fullOutput = [IO.Path]::GetFullPath($Output)

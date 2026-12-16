@@ -75,7 +75,8 @@ public class BatchOperations {
         String id = parameters.get("feed").toString();
         var feed = feeds.feed(id);
         requireMode(feed);
-        if (feed.getTransformation().equalsIgnoreCase("WORKBOOK")) return workbook.load(parameters, feed);
+        if (feed.getTransformation().equalsIgnoreCase("FILE") || feed.getTransformation().equalsIgnoreCase("WORKBOOK"))
+            return workbook.load(parameters, feed);
         List<String> inserts = feeds.inserts(feed);
         var mappings = feeds.mappings(feed);
         if (properties.getBatchSize() < 1) throw new IllegalArgumentException("batch-size must be positive");
@@ -114,7 +115,7 @@ public class BatchOperations {
         return result;
     }
     private static void requireMode(ImdiProperties.Feed feed) {
-        if (!Set.of("DIRECT", "WORKBOOK").contains(feed.getTransformation().toUpperCase(java.util.Locale.ROOT)))
-            throw new IllegalArgumentException("transformation must be DIRECT or WORKBOOK");
+        if (!Set.of("DIRECT", "WORKBOOK", "FILE").contains(feed.getTransformation().toUpperCase(java.util.Locale.ROOT)))
+            throw new IllegalArgumentException("transformation must be DIRECT, WORKBOOK or FILE");
     }
 }

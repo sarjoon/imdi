@@ -18,6 +18,15 @@ public class ImdiProperties {
     public void setFeeds(Map<String, Feed> value) { feeds = value; }
 
     public static class Feed {
+        private String fieldList;
+        private String fileLayout;
+        private Path resultFolder = Path.of("work/results");
+        public String getFieldList() { return fieldList; }
+        public void setFieldList(String value) { fieldList = value; }
+        public String getFileLayout() { return fileLayout; }
+        public void setFileLayout(String value) { fileLayout = value; }
+        public Path getResultFolder() { return resultFolder; }
+        public void setResultFolder(Path value) { resultFolder = value; }
         private String product;
         private String dataType;
         private String market;

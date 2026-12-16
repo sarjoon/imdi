@@ -1,6 +1,10 @@
+# File output replacement
+
+Use `config/application-file-output.yml` for the sample-based local-file implementation. See [file output configuration, supported layouts and verification](docs/file-output.md). This mode uses database SELECTs for source/identifier lookup and writes TAP import files instead of business INSERTs. The older database-mode configuration described below is retained for compatibility.
+
 # IMDI PBI Batch
 
-Spring Batch application for Control-M, with local file exchange, database instrument lookup and configurable database INSERTs. Java 17 is required for the application. No SFTP or IBM ITX is used.
+Spring Batch application for Control-M, with local TAP import-file output and configurable database SELECT lookups. Legacy database INSERT mode remains available. Java 17 is required for the application. No SFTP or IBM ITX is used.
 
 ## Runtime layout
 

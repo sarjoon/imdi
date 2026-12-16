@@ -32,6 +32,8 @@ public class WorkbookLoadService {
         this.jdbc = jdbc; this.feeds = feeds; this.resources = resources; this.properties = properties;
     }
     public ProcessingResult load(Map<String, Object> parameters, ImdiProperties.Feed feed) throws IOException {
+        if (feed.getTransformation().equalsIgnoreCase("FILE"))
+            return new FileResponseLoader(jdbc, feeds, resources).load(parameters, feed);
         if (!feed.getFields().isEmpty() || feed.getMapping() != null || !feed.getInsertSql().isBlank()
                 || !feed.getInsertSqls().isEmpty())
             throw new IllegalArgumentException("Workbook feeds use outputs, not direct fields/mapping/INSERT");
