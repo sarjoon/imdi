@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:h2:file:./work/test;DB_CLOSE_ON_EXIT=FALSE
+    url: jdbc:h2:mem:imdi-test;DB_CLOSE_DELAY=-1
     username: sa
     password: ""
   batch:
@@ -12,42 +12,12 @@ spring:
       schema-locations: classpath:test-schema.sql
 imdi:
   feeds:
-    bonds-price-us: &bond-price
+    bonds-price-us:
       product: Bonds
       data-type: Price
       market: US
-      select-sql: classpath:sql/bonds-select.sql
-      insert-sql: classpath:sql/price-insert.sql
-      mapping: classpath:mappings/price.yml
-    bonds-price-eu:
-      <<: *bond-price
-      market: EU
-    bonds-static-us:
-      product: Bonds
-      data-type: Static
-      market: US
-      select-sql: classpath:sql/bonds-select.sql
-      insert-sql: classpath:sql/static-insert.sql
-      mapping: classpath:mappings/static.yml
-    equity-price-ap:
-      product: Equity
-      data-type: Price
-      market: AP
-      select-sql: classpath:sql/equity-select.sql
-      insert-sql: classpath:sql/price-insert.sql
-      mapping: classpath:mappings/equity-price.yml
-    workbook-bonds-price-us:
-      product: Bonds
-      data-type: Price
-      market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/bonds-select.sql
       instrument-lookup-sql: SELECT instrument_code FROM imdi_test_synonym WHERE identifier = :identifier
+      field-list: classpath:mappings/bloomberg/Data_Fields/DF_Bond_Price.csv
+      file-layout: classpath:price-layout.yml
       null-values: ["", "N.A."]
-      outputs:
-        - dataset: BondPrice/Ask_Price
-          insert-sql: classpath:sql/insert/transformed-record-insert.sql
-        - dataset: BondChrono/Chrono_AvgLife
-          insert-sql: classpath:sql/insert/transformed-record-insert.sql
-        - dataset: BondEvents/Rdm_Event_Call
-          insert-sql: classpath:sql/insert/transformed-record-insert.sql

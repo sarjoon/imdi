@@ -1,6 +1,6 @@
 # Local TAP import files
 
-`FILE` transformation mode reads native Bloomberg responses, resolves existing instruments with a configurable SELECT, applies a snapshot of the first workbook worksheet (`Main`), and writes local `aaa_imp` input files. It does not run `aaa_imp`, send SFTP, or issue business INSERTs. Spring Batch still uses its metadata database.
+Response processing reads native Bloomberg responses, resolves existing instruments with a configurable SELECT, applies a snapshot of the first workbook worksheet (`Main`), and writes local `aaa_imp` input files. It does not run `aaa_imp`, send SFTP, or issue business INSERTs. Spring Batch still uses its metadata database.
 
 Use `config/application-file-output.yml` with the existing Control-M launcher:
 
@@ -16,7 +16,7 @@ The supplied stock Ask Price and Beta samples establish command structure, attri
 
 `mappings/bloomberg/files/equity-price.yml` contains one Ask Price output plus the first worksheet's ten StockChrono groups. Nine chronological groups are enabled. The dividend-yield group is disabled because it shares nature 24 with indicated gross yield; both cannot be enabled with the same destination-key. To select dividend yield instead, disable indicated gross yield and enable dividend yield. Its missing DIVIDEND_YIELD source produces KEEP_DV. This is an explicit configuration choice, not an assertion about production priority.
 
-Main has no StockPrice group. The stock Ask Price layout explicitly reuses Main's BondPrice/Ask_Price source-field operations, consistent with the sample's PX_ASK, LAST_UPDATE_DT and exchange mapping. This adapter is visible in YAML and requires business acceptance. No Last Price or Low Price rule is inferred. Static and repeating schedules are not enabled in FILE mode until their physical layouts are supplied. The older MAIN_TBL catalog and WORKBOOK database mode remain available for compatibility; use the new FILE configuration for this replacement.
+Main has no StockPrice group. The stock Ask Price layout explicitly reuses Main's BondPrice/Ask_Price source-field operations, consistent with the sample's PX_ASK, LAST_UPDATE_DT and exchange mapping. This adapter is visible in YAML and requires business acceptance. No Last Price or Low Price rule is inferred. Static and repeating schedules are not enabled until their physical layouts are supplied. The MAIN_TBL catalog remains as a reference for core regression checks; runtime defaults to the Main catalog.
 
 The first-sheet snapshot is `catalog-main.json`; its source hash, worksheet and row numbers are retained. Import it again with:
 

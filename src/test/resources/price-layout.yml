@@ -1,0 +1,11 @@
+outputs:
+  - dataset: BondPrice/Ask_Price
+    filename: price.output
+    entity: instr_price
+    attributes:
+      currency: currency
+      instr: identifier
+      quote_d: quotationDate
+      quote_n: value
+      third: provider
+      type: valueType

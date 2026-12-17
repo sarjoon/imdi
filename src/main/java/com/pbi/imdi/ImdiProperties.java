@@ -8,12 +8,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("imdi")
 public class ImdiProperties {
     private Path outbound = Path.of("work/outbound");
-    private int batchSize = 500;
     private Map<String, Feed> feeds = new LinkedHashMap<>();
     public Path getOutbound() { return outbound; }
     public void setOutbound(Path value) { outbound = value; }
-    public int getBatchSize() { return batchSize; }
-    public void setBatchSize(int value) { batchSize = value; }
     public Map<String, Feed> getFeeds() { return feeds; }
     public void setFeeds(Map<String, Feed> value) { feeds = value; }
 
@@ -31,16 +28,9 @@ public class ImdiProperties {
         private String dataType;
         private String market;
         private String selectSql = "";
-        private String insertSql = "";
-        private java.util.List<String> insertSqls = new java.util.ArrayList<>();
-        private String mapping;
-        private String transformation = "DIRECT";
-        private String catalog = "classpath:mappings/bloomberg/catalog.json";
-        private String outputsFile;
+        private String catalog = "classpath:mappings/bloomberg/catalog-main.json";
         private String instrumentLookupSql = "";
         private java.util.List<String> nullValues = new java.util.ArrayList<>();
-        private java.util.List<Output> outputs = new java.util.ArrayList<>();
-        private Map<String, FieldMapping> fields = new LinkedHashMap<>();
         private Path outbound;
         private Path inbound = Path.of("work/inbound");
         private String requestFilename = "{product}_{dataType}{region}_SOI_{date}.csv";
@@ -53,26 +43,12 @@ public class ImdiProperties {
         public void setMarket(String value) { market = value; }
         public String getSelectSql() { return selectSql; }
         public void setSelectSql(String value) { selectSql = value; }
-        public String getInsertSql() { return insertSql; }
-        public void setInsertSql(String value) { insertSql = value; }
-        public java.util.List<String> getInsertSqls() { return insertSqls; }
-        public void setInsertSqls(java.util.List<String> value) { insertSqls = value; }
-        public String getMapping() { return mapping; }
-        public void setMapping(String value) { mapping = value; }
-        public String getTransformation() { return transformation; }
-        public void setTransformation(String value) { transformation = value; }
         public String getCatalog() { return catalog; }
         public void setCatalog(String value) { catalog = value; }
-        public String getOutputsFile() { return outputsFile; }
-        public void setOutputsFile(String value) { outputsFile = value; }
         public String getInstrumentLookupSql() { return instrumentLookupSql; }
         public void setInstrumentLookupSql(String value) { instrumentLookupSql = value; }
         public java.util.List<String> getNullValues() { return nullValues; }
         public void setNullValues(java.util.List<String> value) { nullValues = value; }
-        public java.util.List<Output> getOutputs() { return outputs; }
-        public void setOutputs(java.util.List<Output> value) { outputs = value; }
-        public Map<String, FieldMapping> getFields() { return fields; }
-        public void setFields(Map<String, FieldMapping> value) { fields = value; }
         public Path getOutbound() { return outbound; }
         public void setOutbound(Path value) { outbound = value; }
         public Path getInbound() { return inbound; }
@@ -83,36 +59,4 @@ public class ImdiProperties {
         public void setResponseFilename(String value) { responseFilename = value; }
     }
 
-    public static class Output {
-        private String dataset;
-        private boolean enabled = true;
-        private String reason;
-        private String insertSql = "";
-        private java.util.List<String> insertSqls = new java.util.ArrayList<>();
-        public String getDataset() { return dataset; }
-        public void setDataset(String value) { dataset = value; }
-        public boolean isEnabled() { return enabled; }
-        public void setEnabled(boolean value) { enabled = value; }
-        public String getReason() { return reason; }
-        public void setReason(String value) { reason = value; }
-        public String getInsertSql() { return insertSql; }
-        public void setInsertSql(String value) { insertSql = value; }
-        public java.util.List<String> getInsertSqls() { return insertSqls; }
-        public void setInsertSqls(java.util.List<String> value) { insertSqls = value; }
-    }
-
-    public static class FieldMapping {
-        private String source;
-        private String type = "STRING";
-        private String dateFormat = "yyyyMMdd";
-        private java.util.List<String> nullValues = new java.util.ArrayList<>();
-        public String getSource() { return source; }
-        public void setSource(String value) { source = value; }
-        public String getType() { return type; }
-        public void setType(String value) { type = value; }
-        public String getDateFormat() { return dateFormat; }
-        public void setDateFormat(String value) { dateFormat = value; }
-        public java.util.List<String> getNullValues() { return nullValues; }
-        public void setNullValues(java.util.List<String> value) { nullValues = value; }
-    }
 }

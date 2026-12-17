@@ -1,15 +1,17 @@
-# Deployment configuration. Replace source SQL templates and target adapters with actual TAP SQL.
-# Each output manifest is independently editable; classpath: and external file: resources are supported.
+# Twenty configurable source feeds. Response loading requires a confirmed file-layout.
+# Stock price layouts are supplied; other layouts must be configured before load-response.
 imdi:
   feeds:
     bonds-price-us:
       product: Bonds
       data-type: Price
       market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/bonds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/bonds-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Bond_Price.csv"
+      # file-layout: file:C:/deployment/layouts/bonds-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -17,10 +19,12 @@ imdi:
       product: Bonds
       data-type: Price
       market: AP
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/bonds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/bonds-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Bond_Price.csv"
+      # file-layout: file:C:/deployment/layouts/bonds-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -28,10 +32,12 @@ imdi:
       product: Bonds
       data-type: Price
       market: EU
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/bonds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/bonds-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Bond_Price.csv"
+      # file-layout: file:C:/deployment/layouts/bonds-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -39,10 +45,12 @@ imdi:
       product: Bonds
       data-type: Static
       market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/bonds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/bonds-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Bond_Static.csv"
+      # file-layout: file:C:/deployment/layouts/bonds-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -50,10 +58,12 @@ imdi:
       product: Bonds
       data-type: Static
       market: AP
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/bonds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/bonds-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Bond_Static.csv"
+      # file-layout: file:C:/deployment/layouts/bonds-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -61,10 +71,12 @@ imdi:
       product: Bonds
       data-type: Static
       market: EU
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/bonds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/bonds-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Bond_Static.csv"
+      # file-layout: file:C:/deployment/layouts/bonds-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -72,10 +84,12 @@ imdi:
       product: Equity
       data-type: Price
       market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/equity-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/equity-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv"
+      file-layout: classpath:mappings/bloomberg/files/equity-price.yml
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -83,10 +97,12 @@ imdi:
       product: Equity
       data-type: Price
       market: AP
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/equity-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/equity-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv"
+      file-layout: classpath:mappings/bloomberg/files/equity-price.yml
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -94,10 +110,12 @@ imdi:
       product: Equity
       data-type: Price
       market: EU
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/equity-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/equity-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv"
+      file-layout: classpath:mappings/bloomberg/files/equity-price.yml
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -105,10 +123,12 @@ imdi:
       product: Equity
       data-type: Static
       market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/equity-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/equity-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Equity_Static .csv"
+      # file-layout: file:C:/deployment/layouts/equity-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -116,10 +136,12 @@ imdi:
       product: Equity
       data-type: Static
       market: AP
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/equity-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/equity-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Equity_Static .csv"
+      # file-layout: file:C:/deployment/layouts/equity-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -127,10 +149,12 @@ imdi:
       product: Equity
       data-type: Static
       market: EU
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/equity-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/equity-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Equity_Static .csv"
+      # file-layout: file:C:/deployment/layouts/equity-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -138,10 +162,12 @@ imdi:
       product: Funds
       data-type: Price
       market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/funds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/funds-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Fund_Price.csv"
+      # file-layout: file:C:/deployment/layouts/funds-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -149,10 +175,12 @@ imdi:
       product: Funds
       data-type: Price
       market: AP
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/funds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/funds-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Fund_Price.csv"
+      # file-layout: file:C:/deployment/layouts/funds-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -160,10 +188,12 @@ imdi:
       product: Funds
       data-type: Price
       market: EU
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/funds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/funds-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Fund_Price.csv"
+      # file-layout: file:C:/deployment/layouts/funds-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -171,10 +201,12 @@ imdi:
       product: Funds
       data-type: Static
       market: US
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/funds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/funds-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Fund_Static.csv"
+      # file-layout: file:C:/deployment/layouts/funds-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -182,10 +214,12 @@ imdi:
       product: Funds
       data-type: Static
       market: AP
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/funds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/funds-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Fund_Static.csv"
+      # file-layout: file:C:/deployment/layouts/funds-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -193,10 +227,12 @@ imdi:
       product: Funds
       data-type: Static
       market: EU
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/funds-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/funds-static.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Fund_Static.csv"
+      # file-layout: file:C:/deployment/layouts/funds-static.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -204,10 +240,12 @@ imdi:
       product: Index
       data-type: Price
       market: NA
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/index-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/index-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Index_Price.csv"
+      # file-layout: file:C:/deployment/layouts/index-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound
@@ -215,10 +253,12 @@ imdi:
       product: Rates
       data-type: Price
       market: NA
-      transformation: WORKBOOK
       select-sql: classpath:sql/source/rates-select.sql
       instrument-lookup-sql: classpath:sql/source/instrument-lookup.sql
-      outputs-file: classpath:mappings/bloomberg/feeds/rates-price.yml
+      catalog: classpath:mappings/bloomberg/catalog-main.json
+      field-list: "classpath:mappings/bloomberg/Data_Fields/DF_Rate_Price.csv"
+      # file-layout: file:C:/deployment/layouts/rates-price.yml # Supply confirmed physical layout.
+      result-folder: ./work/results
       null-values: ["", "N.A.", "NA", "N.D.", "N.S.", "FLD UNKNOWN"]
       outbound: ./work/outbound
       inbound: ./work/inbound

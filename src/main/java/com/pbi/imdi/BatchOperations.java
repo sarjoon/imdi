@@ -7,16 +7,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.sql.Date;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -25,19 +20,19 @@ public class BatchOperations {
     private final NamedParameterJdbcTemplate jdbc;
     private final ImdiProperties properties;
     private final FeedRegistry feeds;
-    private final WorkbookLoadService workbook;
+    private final FileResponseLoader files;
     public BatchOperations(NamedParameterJdbcTemplate jdbc, ImdiProperties properties, FeedRegistry feeds,
-                           WorkbookLoadService workbook) {
+                           FileResponseLoader files) {
         this.jdbc = jdbc;
         this.properties = properties;
         this.feeds = feeds;
-        this.workbook = workbook;
+        this.files = files;
     }
     public int generateSoi(Map<String, Object> supplied) throws IOException {
         Map<String, Object> parameters = feeds.parameters(supplied);
         String id = parameters.get("feed").toString();
         var feed = feeds.feed(id);
-        requireMode(feed);
+
         String select = feeds.sql(feed.getSelectSql(), "feed SELECT", "SELECT", "WITH");
         Path folder = (feed.getOutbound() == null ? properties.getOutbound() : feed.getOutbound()).toAbsolutePath();
         Files.createDirectories(folder);
@@ -72,40 +67,7 @@ public class BatchOperations {
     }
     public ProcessingResult loadResponse(Map<String, Object> supplied) throws IOException {
         Map<String, Object> parameters = feeds.parameters(supplied);
-        String id = parameters.get("feed").toString();
-        var feed = feeds.feed(id);
-        requireMode(feed);
-        if (feed.getTransformation().equalsIgnoreCase("FILE") || feed.getTransformation().equalsIgnoreCase("WORKBOOK"))
-            return workbook.load(parameters, feed);
-        List<String> inserts = feeds.inserts(feed);
-        var mappings = feeds.mappings(feed);
-        if (properties.getBatchSize() < 1) throw new IllegalArgumentException("batch-size must be positive");
-        List<SqlParameterSource> pending = new ArrayList<>();
-        int count = new BloombergParser().read(Path.of(parameters.get("input").toString()), row -> {
-            var values = new MapSqlParameterSource(sqlParameters(parameters));
-            for (var mapping : mappings.entrySet()) {
-                var definition = mapping.getValue();
-                if (!row.containsKey(definition.getSource()))
-                    throw new IllegalArgumentException("Missing Bloomberg field: " + definition.getSource());
-                try {
-                    values.addValue(mapping.getKey(), FieldConverter.convert(row.get(definition.getSource()), definition),
-                            FieldConverter.jdbcType(definition));
-                } catch (RuntimeException e) {
-                    throw new IllegalArgumentException("Conversion failed for feed " + id + ", parameter " + mapping.getKey(), e);
-                }
-            }
-            pending.add(values);
-            if (pending.size() >= properties.getBatchSize()) flush(inserts, pending);
-        });
-        flush(inserts, pending);
-        log.info("Response prepared for commit feed={} file={} records={}",
-                id, Path.of(parameters.get("input").toString()).getFileName(), count);
-        return new ProcessingResult(count, count);
-    }
-    private void flush(List<String> inserts, List<SqlParameterSource> pending) {
-        if (pending.isEmpty()) return;
-        for (String insert : inserts) jdbc.batchUpdate(insert, pending.toArray(SqlParameterSource[]::new));
-        pending.clear();
+        return files.load(parameters, feeds.feed(parameters.get("feed").toString()));
     }
     private static Map<String, Object> sqlParameters(Map<String, Object> parameters) {
         var result = new HashMap<>(parameters);
@@ -113,9 +75,5 @@ public class BatchOperations {
         if (parameters.containsKey("processingDate"))
             result.put("processingDate", Date.valueOf(parameters.get("processingDate").toString()));
         return result;
-    }
-    private static void requireMode(ImdiProperties.Feed feed) {
-        if (!Set.of("DIRECT", "WORKBOOK", "FILE").contains(feed.getTransformation().toUpperCase(java.util.Locale.ROOT)))
-            throw new IllegalArgumentException("transformation must be DIRECT, WORKBOOK or FILE");
     }
 }

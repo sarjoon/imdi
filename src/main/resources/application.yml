@@ -16,6 +16,5 @@ spring:
 imdi:
   time-zone: ${IMDI_TIME_ZONE:Asia/Singapore}
   outbound: ${IMDI_OUTBOUND:./work/outbound}
-  batch-size: 500
-  # Feed definitions and real TAP SQL are supplied by external deployment YAML.
+  # Feed definitions, source SELECTs and local output layouts are supplied by external deployment YAML.
   feeds: {}

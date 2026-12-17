@@ -12,6 +12,7 @@ import org.springframework.core.io.ResourceLoader;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 
 /** Local file adapter: database access is SELECT-only; publication is a whole-run directory. */
+@org.springframework.stereotype.Component
 public final class FileResponseLoader {
     private final NamedParameterJdbcTemplate jdbc;
     private final FeedRegistry feeds;
@@ -27,10 +28,6 @@ public final class FileResponseLoader {
     }
     @SuppressWarnings("unchecked")
     public ProcessingResult load(Map<String, Object> parameters, ImdiProperties.Feed feed) throws IOException {
-        if (!feed.getInsertSql().isBlank() || !feed.getInsertSqls().isEmpty()
-                || !feed.getOutputs().isEmpty() || feed.getOutputsFile() != null
-                || !feed.getFields().isEmpty() || feed.getMapping() != null)
-            throw new IllegalArgumentException("FILE mode uses file-layout, not INSERT/output manifests");
         WorkbookCatalog catalog;
         try (InputStream input = open(feed.getCatalog())) { catalog = WorkbookCatalog.load(input); }
         Set<String> requested = new LinkedHashSet<>();

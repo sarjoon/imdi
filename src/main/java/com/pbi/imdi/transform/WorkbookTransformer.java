@@ -75,7 +75,7 @@ public final class WorkbookTransformer {
                 else aliases.put(alias, result);
             }
             aliases.forEach((key, value) -> { if (!ambiguous.contains(key)) output.putIfAbsent(key, value); });
-            // Conflicting target aliases are deliberately absent; SQL must bind the explicit field names.
+            // Conflicting target aliases are deliberately absent; consumers must choose explicit field names.
             consumer.accept(Collections.unmodifiableMap(output));
         }
     }

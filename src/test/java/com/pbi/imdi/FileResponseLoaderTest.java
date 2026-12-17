@@ -47,7 +47,7 @@ class FileResponseLoaderTest {
     }
     private ImdiProperties.Feed feed() {
         var feed = new ImdiProperties.Feed();
-        feed.setProduct("Equity"); feed.setDataType("Price"); feed.setMarket("EU"); feed.setTransformation("FILE");
+        feed.setProduct("Equity"); feed.setDataType("Price"); feed.setMarket("EU");
         feed.setCatalog("classpath:mappings/bloomberg/catalog-main.json");
         feed.setFieldList("classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv");
         feed.setFileLayout("classpath:mappings/bloomberg/files/equity-price.yml");
