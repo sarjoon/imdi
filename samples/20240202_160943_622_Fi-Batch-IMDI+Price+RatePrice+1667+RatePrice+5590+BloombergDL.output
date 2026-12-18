@@ -1,0 +1,31 @@
+MSG AAAHOME is /app/PBISG/aaa/current
+MSG Executing /app/PBISG/aaa/current/bin/AIX/aaa_imp -Upbd
+MSG pbd, PBIUSG07, 2024/02/02 16:09:47, <stdin>:0 : opening <stdin>
+REM OUT 20240202_160945_687_Fi-Batch-IMDI+Price+RatePrice+1667+RatePrice+5590+BloombergDL
+REM XML_Description : RatePrice,1667,RatePrice,5590,Last_Price
+REM Global SET Lines
+SET DATEFORMAT DD-MM-YYYY:HH:II:SS
+SET DATAFORMAT DELIMITED
+SET SEPARATOR ;
+SET THOUSAND ,
+REM *******************************************************************
+REM Fi-Price-Price
+SET CODIFICATION third_party BB_EXCH_CODE
+CMD INSUPD instr_price
+ATT currency instr market_third DISCARD quote_d quote_n term_type third type 
+DAT CHF;C2793M_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 17: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT CHF;C2796M_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 18: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT CHF;C2791Y_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 19: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT CHF;C2793Y_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 20: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT CHF;C2795Y_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 21: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT CHF;C27910Y_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 22: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT CHF;C27915Y_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 23: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+FLH
+MSG pbd, PBIUSG07, 2024/02/02 16:09:47, <stdin>:24 : closing <stdin>
