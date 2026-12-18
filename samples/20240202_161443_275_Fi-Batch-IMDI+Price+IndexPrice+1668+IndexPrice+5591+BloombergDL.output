@@ -1,0 +1,462 @@
+MSG AAAHOME is /app/PBISG/aaa/current
+MSG Executing /app/PBISG/aaa/current/bin/AIX/aaa_imp -Upbd
+MSG pbd, PBIUSG07, 2024/02/02 16:17:05, <stdin>:0 : opening <stdin>
+REM OUT 20240202_161443_349_Fi-Batch-IMDI+Price+IndexPrice+1668+IndexPrice+5591+BloombergDL
+REM XML_Description : IndexPrice,1668,IndexPrice,5591,Last_Price
+REM Global SET Lines
+SET DATEFORMAT DD-MM-YYYY:HH:II:SS
+SET DATAFORMAT DELIMITED
+SET SEPARATOR ;
+SET THOUSAND ,
+REM *******************************************************************
+REM Fi-Price-Price
+SET CODIFICATION third_party BB_EXCH_CODE
+CMD INSUPD instr_price
+ATT currency instr market_third DISCARD quote_d quote_n term_type third type 
+SUC SGD;FSSTI;KEEP_DV;KEEP_DV;25/06/2021;3,121.6;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC HKD;HSI;KEEP_DV;KEEP_DV;25/06/2021;29,288.22;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;SPX;KEEP_DV;KEEP_DV;25/06/2021;4,280.7;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC CAD;SPTSX;KEEP_DV;KEEP_DV;25/06/2021;20,230.26;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC THB;SET;KEEP_DV;KEEP_DV;25/06/2021;1,582.67;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC AUD;AS51;KEEP_DV;KEEP_DV;25/06/2021;7,308.045;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC EUR;IBEX;KEEP_DV;KEEP_DV;25/06/2021;9,095;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC GBP;UKX;KEEP_DV;KEEP_DV;25/06/2021;7,136.07;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC EUR;DAX;KEEP_DV;KEEP_DV;25/06/2021;15,607.97;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC EUR;CAC;KEEP_DV;KEEP_DV;25/06/2021;6,622.87;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC IDR;JCI;KEEP_DV;KEEP_DV;25/06/2021;6,022.399;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC JPY;TPX;KEEP_DV;KEEP_DV;25/06/2021;1,962.65;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC CHF;SMI;KEEP_DV;KEEP_DV;25/06/2021;11,999.7;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC KRW;KOSPI;KEEP_DV;KEEP_DV;25/06/2021;3,302.84;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC EUR;FTSEMIB;KEEP_DV;KEEP_DV;25/06/2021;25,510.5;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC MYR;FBMKLCI;KEEP_DV;KEEP_DV;25/06/2021;1,559.68;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC PHP;PCOMP;KEEP_DV;KEEP_DV;25/06/2021;6,950.51;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC EUR;SX5E;KEEP_DV;KEEP_DV;25/06/2021;4,120.66;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT USD;IBEV;XNYS;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 35: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC JPY;NKY;KEEP_DV;KEEP_DV;25/06/2021;29,066.18;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC NZD;NZSE50FG;KEEP_DV;KEEP_DV;25/06/2021;12,626.09;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;INDU;KEEP_DV;KEEP_DV;25/06/2021;34,433.84;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;CCMP;KEEP_DV;KEEP_DV;25/06/2021;14,360.39;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;RTY;KEEP_DV;KEEP_DV;25/06/2021;2,334.396;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC CNY;SHCOMP;KEEP_DV;KEEP_DV;25/06/2021;3,607.562;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWD;KEEP_DV;KEEP_DV;25/06/2021;721.9081;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXAPJ;KEEP_DV;KEEP_DV;25/06/2021;703.455;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXEF;KEEP_DV;KEEP_DV;25/06/2021;1,379.586;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXLA;KEEP_DV;KEEP_DV;25/06/2021;2,664.409;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MSDUE15;KEEP_DV;KEEP_DV;25/06/2021;2,064.764;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0EG;KEEP_DV;KEEP_DV;25/06/2021;172.9201;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0FN;KEEP_DV;KEEP_DV;25/06/2021;144.345;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0HC;KEEP_DV;KEEP_DV;25/06/2021;340.6431;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0IT;KEEP_DV;KEEP_DV;25/06/2021;493.485;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;JPEIGLBL;KEEP_DV;KEEP_DV;25/06/2021;923.5;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;IBOXHY;KEEP_DV;KEEP_DV;25/06/2021;326.9485;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT SGD;SGBIALL;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 53: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC USD;SPGSCITR;KEEP_DV;KEEP_DV;25/06/2021;2,568.646;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;SPGSINTR;KEEP_DV;KEEP_DV;25/06/2021;1,663.884;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;SPGSAGTR;KEEP_DV;KEEP_DV;25/06/2021;440.3564;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;SPGSENTR;KEEP_DV;KEEP_DV;25/06/2021;399.131;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;GOLDPL_COMDTY;KEEP_DV;KEEP_DV;25/06/2021;1,781.475;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT USD;HFRXGL;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 59: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC USD;SBMMTB3;KEEP_DV;KEEP_DV;25/06/2021;659.8415;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;USGG3M;KEEP_DV;KEEP_DV;25/06/2021;.0431;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;RMZ;KEEP_DV;KEEP_DV;25/06/2021;1,386.44;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC JPY;MXJP;KEEP_DV;KEEP_DV;25/06/2021;1,204.32;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT USD;GC100_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 64: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC USD;GEIB_INDEX;KEEP_DV;KEEP_DV;25/06/2021;471.47;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;JCGMMG_INDEX;KEEP_DV;KEEP_DV;25/06/2021;559.7948;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT USD;MHDYWOUN_INDEX;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 67: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC USD;MSEUSIA_INDEX;KEEP_DV;KEEP_DV;25/06/2021;762.5212;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MSEUSTHF_INDEX;KEEP_DV;KEEP_DV;25/06/2021;396.466;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MSEUSTW_INDEX;KEEP_DV;KEEP_DV;25/06/2021;702.2929;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXBR_INDEX;KEEP_DV;KEEP_DV;25/06/2021;2,065.95;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXBRIC_INDEX;KEEP_DV;KEEP_DV;25/06/2021;412.0202;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC CNY;MXCN1A_INDEX;KEEP_DV;KEEP_DV;25/06/2021;4,479.439;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXEE_INDEX;KEEP_DV;KEEP_DV;25/06/2021;277.2313;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXME_INDEX;KEEP_DV;KEEP_DV;25/06/2021;191.959;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXRU_INDEX;KEEP_DV;KEEP_DV;25/06/2021;792.46;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXSO_INDEX;KEEP_DV;KEEP_DV;25/06/2021;706.9777;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWD000V_INDEX;KEEP_DV;KEEP_DV;25/06/2021;251.4794;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWDSGPI_INDEX;KEEP_DV;KEEP_DV;25/06/2021;1,518.91;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0CD_INDEX;KEEP_DV;KEEP_DV;25/06/2021;414.8373;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0CS_INDEX;KEEP_DV;KEEP_DV;25/06/2021;276.2759;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0IN_INDEX;KEEP_DV;KEEP_DV;25/06/2021;341.6368;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0MT_INDEX;KEEP_DV;KEEP_DV;25/06/2021;352.718;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0TC_INDEX;KEEP_DV;KEEP_DV;25/06/2021;109.2721;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0TP_INDEX;KEEP_DV;KEEP_DV;25/06/2021;417.0416;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWO0UT_INDEX;KEEP_DV;KEEP_DV;25/06/2021;152.9847;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;SPGSPM_INDEX;KEEP_DV;KEEP_DV;25/06/2021;2,359.911;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT USD;HFRXED;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 88: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT USD;HFRXEH;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 89: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT USD;HFRXM;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 90: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+DAT USD;HFRXRVA;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 91: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC KEEP_DV;URPIPRCA;KEEP_DV;KEEP_DV;31/12/2020;157;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWOMC_INDEX;KEEP_DV;KEEP_DV;25/06/2021;1,897.908;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MXWOSC_INDEX;KEEP_DV;KEEP_DV;25/06/2021;586.5903;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;MSDUMAF_Index;KEEP_DV;KEEP_DV;25/06/2021;302.5033;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC SGD;STI;KEEP_DV;KEEP_DV;25/06/2021;3,121.6;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC HKD;HSCEI;KEEP_DV;KEEP_DV;25/06/2021;10,878.45;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;LEGATRUU;KEEP_DV;KEEP_DV;25/06/2021;540.859;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT USD;BUSY710;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LAST;;;
+ERR 30 file <stdin>, line 99: Unable to insert record - Attempt to insert NULL value into column 'quote_n', table 'AAAMAINDB.dbo.instr_price_histo'; column does not allow nulls. Update fails. 
+SUC USD;HFRIAWC;KEEP_DV;KEEP_DV;30/04/2021;1,596.46;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;DJX;KEEP_DV;KEEP_DV;25/06/2021;344.34;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC USD;VIX;KEEP_DV;KEEP_DV;25/06/2021;15.62;KEEP_DV;BLOOMBERG;PX_LAST;;;
+SUC EUR;SX7E;KEEP_DV;KEEP_DV;25/06/2021;96.27;KEEP_DV;BLOOMBERG;PX_LAST;;;
+DAT SGD;FSSTI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 104: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT HKD;HSI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 105: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SPX;KEEP_DV;KEEP_DV;26/06/2021;4,314.52;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 106: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT CAD;SPTSX;KEEP_DV;KEEP_DV;26/06/2021;20,263.59;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 107: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT THB;SET;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 108: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT AUD;AS51;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 109: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT EUR;IBEX;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 110: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT GBP;UKX;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 111: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT EUR;DAX;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 112: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT EUR;CAC;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 113: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT IDR;JCI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 114: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT JPY;TPX;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 115: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT CHF;SMI;KEEP_DV;KEEP_DV;28/06/2021;12,006.28;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 116: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT KRW;KOSPI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 117: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT EUR;FTSEMIB;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 118: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT MYR;FBMKLCI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 119: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT PHP;PCOMP;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 120: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT EUR;SX5E;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 121: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;IBEV;XNYS;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 122: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT JPY;NKY;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 123: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT NZD;NZSE50FG;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 124: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;INDU;KEEP_DV;KEEP_DV;26/06/2021;34,498.3;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 125: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;CCMP;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 126: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;RTY;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 127: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT CNY;SHCOMP;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 128: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWD;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 129: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXAPJ;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 130: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXEF;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 131: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXLA;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 132: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MSDUE15;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 133: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0EG;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 134: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0FN;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 135: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0HC;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 136: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0IT;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 137: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;JPEIGLBL;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 138: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;IBOXHY;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 139: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT SGD;SGBIALL;KEEP_DV;KEEP_DV;31/05/2017;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 140: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SPGSCITR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 141: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SPGSINTR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 142: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SPGSAGTR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 143: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SPGSENTR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 144: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;GOLDPL_COMDTY;KEEP_DV;KEEP_DV;28/06/2021;1,785.8;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 145: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;HFRXGL;KEEP_DV;KEEP_DV;24/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 146: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SBMMTB3;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 147: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;USGG3M;KEEP_DV;KEEP_DV;28/06/2021;.0406;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 148: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;RMZ;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 149: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT JPY;MXJP;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 150: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;GC100_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 151: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;GEIB_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 152: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;JCGMMG_INDEX;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 153: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MHDYWOUN_INDEX;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 154: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MSEUSIA_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 155: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MSEUSTHF_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 156: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MSEUSTW_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 157: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXBR_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 158: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXBRIC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 159: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT CNY;MXCN1A_INDEX;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 160: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXEE_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 161: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXME_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 162: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXRU_INDEX;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 163: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXSO_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 164: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWD000V_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 165: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWDSGPI_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 166: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0CD_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 167: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0CS_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 168: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0IN_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 169: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0MT_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 170: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0TC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 171: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0TP_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 172: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWO0UT_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 173: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;SPGSPM_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 174: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;HFRXED;KEEP_DV;KEEP_DV;24/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 175: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;HFRXEH;KEEP_DV;KEEP_DV;24/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 176: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;HFRXM;KEEP_DV;KEEP_DV;24/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 177: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;HFRXRVA;KEEP_DV;KEEP_DV;24/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 178: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT KEEP_DV;URPIPRCA;KEEP_DV;KEEP_DV;31/03/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 179: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWOMC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 180: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MXWOSC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 181: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;MSDUMAF_Index;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 182: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT SGD;STI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 183: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT HKD;HSCEI;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 184: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;LEGATRUU;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 185: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;BUSY710;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 186: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;HFRIAWC;KEEP_DV;KEEP_DV;31/05/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 187: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;DJX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 188: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT USD;VIX;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 189: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT EUR;SX7E;KEEP_DV;KEEP_DV;28/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_ASK;;;
+ERR 20 file <stdin>, line 190: Unresolved reference on 'type' - code : 'PX_ASK'
+DAT SGD;FSSTI;KEEP_DV;KEEP_DV;28/06/2021;3,122.46;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 191: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT HKD;HSI;KEEP_DV;KEEP_DV;28/06/2021;29,209.43;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 192: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SPX;KEEP_DV;KEEP_DV;26/06/2021;4,271.16;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 193: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT CAD;SPTSX;KEEP_DV;KEEP_DV;26/06/2021;20,146.4;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 194: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT THB;SET;KEEP_DV;KEEP_DV;28/06/2021;1,565.31;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 195: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT AUD;AS51;KEEP_DV;KEEP_DV;28/06/2021;7,273.7;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 196: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT EUR;IBEX;KEEP_DV;KEEP_DV;28/06/2021;8,988.1;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 197: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT GBP;UKX;KEEP_DV;KEEP_DV;28/06/2021;7,098.23;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 198: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT EUR;DAX;KEEP_DV;KEEP_DV;28/06/2021;15,570.28;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 199: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT EUR;CAC;KEEP_DV;KEEP_DV;28/06/2021;6,592.09;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 200: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT IDR;JCI;KEEP_DV;KEEP_DV;28/06/2021;5,939.471;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 201: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT JPY;TPX;KEEP_DV;KEEP_DV;28/06/2021;1,961.53;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 202: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT CHF;SMI;KEEP_DV;KEEP_DV;28/06/2021;11,996.9;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 203: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT KRW;KOSPI;KEEP_DV;KEEP_DV;28/06/2021;3,291.3;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 204: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT EUR;FTSEMIB;KEEP_DV;KEEP_DV;28/06/2021;25,365.92;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 205: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT MYR;FBMKLCI;KEEP_DV;KEEP_DV;28/06/2021;1,539.6;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 206: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT PHP;PCOMP;KEEP_DV;KEEP_DV;28/06/2021;6,901.89;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 207: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT EUR;SX5E;KEEP_DV;KEEP_DV;28/06/2021;4,097.86;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 208: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;IBEV;XNYS;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 209: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT JPY;NKY;KEEP_DV;KEEP_DV;28/06/2021;28,984.93;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 210: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT NZD;NZSE50FG;KEEP_DV;KEEP_DV;28/06/2021;12,558.53;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 211: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;INDU;KEEP_DV;KEEP_DV;26/06/2021;34,314.8;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 212: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;CCMP;KEEP_DV;KEEP_DV;26/06/2021;14,337.65;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 213: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;RTY;KEEP_DV;KEEP_DV;26/06/2021;2,334.396;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 214: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT CNY;SHCOMP;KEEP_DV;KEEP_DV;28/06/2021;3,594.217;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 215: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWD;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 216: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXAPJ;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 217: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXEF;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 218: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXLA;KEEP_DV;KEEP_DV;26/06/2021;2,643.97;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 219: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MSDUE15;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 220: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0EG;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 221: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0FN;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 222: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0HC;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 223: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0IT;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 224: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;JPEIGLBL;KEEP_DV;KEEP_DV;25/06/2021;923.5;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 225: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;IBOXHY;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 226: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT SGD;SGBIALL;KEEP_DV;KEEP_DV;31/05/2017;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 227: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SPGSCITR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 228: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SPGSINTR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 229: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SPGSAGTR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 230: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SPGSENTR;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 231: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;GOLDPL_COMDTY;KEEP_DV;KEEP_DV;28/06/2021;1,770.875;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 232: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;HFRXGL;KEEP_DV;KEEP_DV;24/06/2021;1,431.66;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 233: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SBMMTB3;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 234: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;USGG3M;KEEP_DV;KEEP_DV;28/06/2021;.0304;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 235: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;RMZ;KEEP_DV;KEEP_DV;26/06/2021;1,372.89;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 236: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT JPY;MXJP;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 237: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;GC100_Index;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 238: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;GEIB_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 239: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;JCGMMG_INDEX;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 240: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MHDYWOUN_INDEX;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 241: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MSEUSIA_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 242: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MSEUSTHF_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 243: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MSEUSTW_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 244: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXBR_INDEX;KEEP_DV;KEEP_DV;26/06/2021;2,045.58;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 245: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXBRIC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 246: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT CNY;MXCN1A_INDEX;KEEP_DV;KEEP_DV;25/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 247: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXEE_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 248: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXME_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 249: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXRU_INDEX;KEEP_DV;KEEP_DV;28/06/2021;792.37;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 250: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXSO_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 251: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWD000V_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 252: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWDSGPI_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 253: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0CD_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 254: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0CS_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 255: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0IN_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 256: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0MT_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 257: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0TC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 258: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0TP_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 259: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWO0UT_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 260: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;SPGSPM_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 261: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;HFRXED;KEEP_DV;KEEP_DV;24/06/2021;1,820.51;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 262: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;HFRXEH;KEEP_DV;KEEP_DV;24/06/2021;1,438.54;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 263: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;HFRXM;KEEP_DV;KEEP_DV;24/06/2021;1,249.96;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 264: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;HFRXRVA;KEEP_DV;KEEP_DV;24/06/2021;1,360.1;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 265: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT KEEP_DV;URPIPRCA;KEEP_DV;KEEP_DV;31/03/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 266: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWOMC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 267: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MXWOSC_INDEX;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 268: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;MSDUMAF_Index;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 269: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT SGD;STI;KEEP_DV;KEEP_DV;28/06/2021;3,122.46;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 270: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT HKD;HSCEI;KEEP_DV;KEEP_DV;28/06/2021;10,823.74;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 271: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;LEGATRUU;KEEP_DV;KEEP_DV;26/06/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 272: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;BUSY710;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 273: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;HFRIAWC;KEEP_DV;KEEP_DV;31/05/2021;KEEP_DV;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 274: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;DJX;KEEP_DV;KEEP_DV;26/06/2021;343.15;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 275: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT USD;VIX;KEEP_DV;KEEP_DV;28/06/2021;16.03;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 276: Unresolved reference on 'type' - code : 'PX_LOW'
+DAT EUR;SX7E;KEEP_DV;KEEP_DV;28/06/2021;95.01;KEEP_DV;BLOOMBERG;PX_LOW;;;
+ERR 20 file <stdin>, line 277: Unresolved reference on 'type' - code : 'PX_LOW'
+FLH
+MSG pbd, PBIUSG07, 2024/02/02 16:17:05, <stdin>:278 : closing <stdin>
