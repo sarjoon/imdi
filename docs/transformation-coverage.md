@@ -1,47 +1,27 @@
-# Workbook transformation coverage
+# Transformation coverage and deferred rules
 
-Source: Bloomberg Field Mapping.xlsx, SHA-256 `B9B20DBF15C7C6CC60A6F1646CD8BCC7AAC3088666CC2E414DF3DEE5AF8B8284`. Snapshot values are imported from MAIN_TBL, A.1 Lookuptable and A.2 FieldDefinitionFormat; cached source values are retained without recalculating Excel formulas.
+Runtime uses MAIN_TBL only. The catalog contains 779 source rows in 107 groups. The generic core regression classification (646 mapped fields, 43 helpers, 75 omitted fields and 15 metadata/definition anomalies) is retained for diagnostics; it does not determine file columns. File output evaluates explicitly configured fields, including identifiers with incomplete TAP metadata.
 
-779 rows: 646 mapped output fields, 43 helpers, 75 omitted/discarded fields, 15 unresolved rows. The reference core checks exercise 98 fully specified datasets and reject nine unresolved groups. This does not imply a physical file layout exists for every group. Runtime output selection is defined in mappings/bloomberg/files, using the separate Main catalog by default.
+## Accounting
 
-## Unresolved source rows
+Eight manifests cover all 107 catalog groups. 104 are enabled. Three are explicitly disabled:
 
-| MAIN_TBL row | Dataset | Field | Problem |
-| --- | --- | --- | --- |
-| 86 | BondBasic/Interest_Schedule | dummybulk | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 87 | BondBasic/Interest_Schedule | totesttyp | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 88 | BondBasic/Interest_Schedule | dummyDate1 | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 89 | BondBasic/Interest_Schedule | dummyDate2 | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 90 | BondBasic/Interest_Schedule | dummyDate | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 91 | BondBasic/Interest_Schedule | scheduledDate | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 92 | BondBasic/Interest_Schedule | interestRate | entity=TBD, attribute=TBD, rule=TBD - Unresolved Format |
-| 295 | BondRating/Rating_Moody_LT | identifier | entity=instr_id.code, attribute=instr_id.code, rule=instrument code |
-| 503 | FndShIssuer/Issuer | identifier | entity=#N/A, attribute=instr.code, rule=NA |
-| 537 | FndShSector/Sector_Attrib_Group | identifier | entity=#N/A, attribute=instr.code, rule=NA |
-| 541 | FndShSector/Sector_Attrib_Sector | identifier | entity=#N/A, attribute=instr.code, rule=NA |
-| 735 | StockIssuer/Issuer | identifier | entity=#N/A, attribute=instr.code, rule=NA |
-| 769 | StockSector/Sector_Atr_Grp_Lv2 | identifier | entity=#N/A, attribute=instr.code, rule=NA |
-| 773 | StockSector/Sector_Attrib_Group | identifier | entity=#N/A, attribute=instr.code, rule=NA |
-| 777 | StockSector/Sector_Attrib_Sector | identifier | entity=#N/A, attribute=instr.code, rule=NA |
+| Dataset | Reason |
+| --- | --- |
+| BondBasic/Interest_Schedule | Rows 86-92 leave schedule format/targets unresolved. |
+| BondChrono/Chrono_YieldToMat | Identical source YLD_YTM_MID and nature 26 duplicate Chrono_MatYield; emit one equivalent definition. |
+| StockChrono/Chrono_DivYield | Shares nature 24 with Chrono_IndGrossYield, with a different source; retain the previously selected indicated-yield route pending precedence. |
 
-## Defined behavior and limits
+The Floating_Condition interest rate uses FLT_CPN_HIST. add_margin_p stays KEEP_DV with a deferred explanation because BASIC_SPREAD destination/scaling is unresolved. The existing core transformation itself retains the workbook definitions; the file layout chooses explicitly rather than arbitrarily overwriting interest_rate_p.
 
-- F0/F1/F2/F13/F14/F15/F20/F22 cover every format used by resolved workbook rows. Keyword dependencies are evaluated lazily; discarded targets are not written. F3, split ratios F6 and numeric/100 F9 are also implemented from the format definitions.
-- F20 uses the captured processingDate (default: launch date in imdi.time-zone, Asia/Singapore). This is separate from the market businessDate and is retained from the prior execution during a manual restart. Null marker policy is explicit feed configuration. Lookup keys are case-sensitive, preserving distinct Option/OPTION values. Missing source fields, unknown codes and malformed dates/numbers fail the load with workbook row context.
-- Bulk F15 expands two-dimensional Bloomberg ;2;rows;columns;type;value sequences into separate output records. Date/numeric conversion and 1-based bulk column selection follow the workbook. Empty configured-null bulk values produce no event rows. Other bulk encodings are rejected.
-- Floating_Condition maps both spreadRate and interestRate to interest_rate_p. Both named fields are retained; the ambiguous interest_rate_p alias is omitted when their values differ. An eventual file layout must explicitly choose the appropriate named value.
-- Included legacy response samples have inconsistent headers/data: Bonds Price 24 vs 8 fields, Bonds Static 84 vs 61, Funds Price 30 vs 8, Funds Static 28 vs 23. Samples also contain nonzero Bloomberg return codes. Strict parser rejection is intentional; no column shifting or silent record skipping is performed. Correct full response samples are needed for final end-to-end acceptance.
+Two disabled auxiliary routes preserve awareness of additional sample instrument sections (bond nature 9, stock nature 8) that have no dedicated MAIN_TBL classification/routing rule. Normal fixed-income, fund-share and stock sections are implemented; no auxiliary business classification has been guessed.
 
-## Reimport
+Bond minimum increment ud_incre_trade_qty_n and stock ud_curr_pair are not added to physical layouts because they are absent from the supplied ATT definitions. Repeated DISCARD columns and other KEEP_DV placeholders are maintained positionally. Output constants such as issuer flags and basic fund/stock natures follow the corresponding sample sections.
 
-Run `powershell -File tools/import-bloomberg-mapping.ps1 -Workbook <path-to-workbook>` from the project root. The importer records source row references and the workbook hash. Review the generated catalog and file layouts together when adopting a changed mapping workbook.
+## Verification and boundaries
 
-## Other reference-only entries
+Standalone checks cover the existing generic operations plus full response-to-file execution across all eight families. Configured commands and positional attribute lists are compared with header fixtures extracted from all 18 supplied IMDI families. The two GTD operation-update logs are outside IMDI transformation scope. A missing BondPrice sample is handled using the same price/chronological physical schemas used elsewhere, explicitly documented for acceptance.
 
-The format reference also lists F7/F8/F12/F16/F18/F21 and ADDAVG, but no resolved MAIN_TBL row uses them. Their additional parameters or semantics are not fully specified here, so the engine rejects them rather than inventing behavior. The B2C Fields worksheet lists 11 extra attribute names without source-to-target rules; those names are not fabricated into the 779-row mapping catalog.
+Synthetic native responses exercise valid source prices/dates, lookups, issuer/synonym values, escaped notes, call schedules, floating history and dividend bulk rows. The engine is tested for record metrics, grouping, deferred reports, publication, identical retries, conflicting existing output, malformed input and staging cleanup. These tests do not prove equivalence for historical sample values without their matching Bloomberg response inputs.
 
-## Checks executed
-
-
-
-The file-output checks additionally cover Main rules, sample records and missing-source KEEP_DV handling. No business database writer is included. Full Spring tests require an approved Java 17 installation.
+Final deployment requires real source/identifier SELECTs, an approved JDK 17 for the Spring application/Maven tests, a prepared Spring Batch metadata schema, and golden response/output acceptance pairs. None of these are fabricated by the application.

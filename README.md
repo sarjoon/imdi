@@ -1,40 +1,43 @@
 # IMDI PBI Batch
 
-Spring Batch application launched by Control-M. It selects securities from a database, reads local Bloomberg responses, applies workbook rules and writes local TAP import files. Java 17 is required. Database access for business processing is SELECT-only; Spring Batch maintains its own job metadata. No SFTP or IBM ITX is used.
+Spring Batch application launched by Control-M. It selects securities from a database, reads local Bloomberg responses, applies MAIN_TBL rules and generates local TAP import files. Business database access is SELECT-only; Spring Batch maintains job metadata. No SFTP, ITX or business INSERT writer is involved.
 
 ## Configuration
 
-Lookup values are maintained in external `config/lookups.csv`, selected by `imdi.lookup-csv` in the example configurations. Edits take effect on the next response-processing run without rebuilding the JAR. See [lookup maintenance and validation](docs/lookup-maintenance.md).
+`config/application-example.yml` contains all 20 source/response feeds. Every feed selects a packaged file layout from one of eight product/data families. `config/application-file-output.yml` is a smaller three-market equity example. Runtime uses `mappings/bloomberg/catalog.json`, extracted from MAIN_TBL. The earlier hidden Main catalog is no longer a runtime resource.
 
-`config/application-example.yml` retains all 20 source feeds. The three regional equity-price feeds include confirmed file layouts; other feeds require a file-layout before response loading. `config/application-file-output.yml` is a smaller example containing only those three equity-price feeds. Replace the source and instrument lookup SELECT templates with production queries. Supply `IMDI_DB_URL`, `IMDI_DB_USER` and `IMDI_DB_PASSWORD` through the deployment environment. Install the standard Spring Batch metadata schema before production use; automatic schema initialization is disabled.
+Replace the source SELECT and instrument lookup templates with production queries and provide IMDI_DB_URL, IMDI_DB_USER and IMDI_DB_PASSWORD. The lookup must return exactly one instrument_code containing the identifier accepted by the configured output reference fields. Configure it per feed where static and price files use different instrument references.
 
-Each feed configures product, data-type, market, source SELECT, instrument lookup SELECT, catalog, Data_Fields list, output layout, null markers and local folders. There is one output path: transformed local files. No transformation-mode setting is required.
+Lookup values are maintained in external `config/lookups.csv`; edits take effect on the next response-processing run without rebuilding. See [lookup maintenance](docs/lookup-maintenance.md).
 
-- `src/main/resources/sql/source/`: configurable selection and identifier lookup templates.
-- `src/main/resources/mappings/bloomberg/catalog-main.json`: first-sheet Main rule snapshot used by default.
-- `src/main/resources/mappings/bloomberg/catalog.json`: full MAIN_TBL reference catalog used by transformation regression checks.
-- `src/main/resources/mappings/bloomberg/Data_Fields/`: eight Bloomberg field-request lists.
-- `src/main/resources/mappings/bloomberg/files/`: physical output layouts, attribute order, constants and dataset selection.
-- `scripts/run-imdi.ps1` and `scripts/run-imdi.sh`: Control-M launchers.
+- `src/main/resources/sql/source/`: configurable source/identifier SELECT templates.
+- `src/main/resources/mappings/bloomberg/catalog.json`: MAIN_TBL rules and workbook source references.
+- `src/main/resources/mappings/bloomberg/Data_Fields/`: the eight requested Bloomberg field lists.
+- `src/main/resources/mappings/bloomberg/files/`: positional output columns, commands, grouping, constants and explicit deferrals.
+- `scripts/run-imdi.ps1` and `.sh`: Control-M launchers.
 
 ## Run
 
-POSIX shell equivalents are available for all PowerShell utilities. See [shell scripts and prerequisites](docs/shell-scripts.md).
-
-```powershell
-.\scripts\run-imdi.ps1 --spring.config.additional-location=file:./config/application-example.yml --job=generate-soi --feed=equity-price-eu --businessDate=2024-02-02
-.\scripts\run-imdi.ps1 --spring.config.additional-location=file:./config/application-example.yml --job=load-response --feed=equity-price-eu --businessDate=2024-02-02 --input=C:/input/equity-response.out
+```sh
+sh scripts/run-imdi.sh --spring.config.additional-location=file:./config/application-example.yml --job=generate-soi --feed=equity-price-eu --businessDate=2024-02-02
+sh scripts/run-imdi.sh --spring.config.additional-location=file:./config/application-example.yml --job=load-response --feed=equity-price-eu --businessDate=2024-02-02 --input=/data/response.out
 ```
 
-SOI files are generated from each feed's source query. The response lookup must return exactly one `instrument_code` containing the destination identifier accepted by `instr`. Output files are published under `result-folder/{feed}-{date}/` after the entire response succeeds. Existing differing output is never overwritten; identical restart output is accepted.
+POSIX and PowerShell utility usage is covered in [shell scripts](docs/shell-scripts.md). The application requires an approved JDK 17. Standalone transformation/file checks run on JDK 11+.
 
-See [file output behavior and current layout limits](docs/file-output.md). Only the sample-based stock Ask Price and nine chronological outputs are enabled. Additional static, price or repeating-record layouts require their file contracts. Unsupported layouts are not inferred.
+## Output coverage
+
+All 107 MAIN_TBL groups are explicitly accounted for: 104 enabled and three deferred. The writer supports multi-section files, compound commands, dotted attributes, repeated DISCARD columns, UTF-8 notes and repeating schedules/events. The new manifests use all 18 supplied IMDI output families. BondPrice uses the shared price/chronological schema because no separate BondPrice sample was supplied.
+
+Unresolved schedule rules, the conflicting stock yield rule and the duplicate bond yield rule are deferred explicitly. Floating spread is held as KEEP_DV until its destination/scaling is decided. Two auxiliary sample instrument sections without MAIN_TBL definitions are also deferred. A DEFERRED.txt accompanies affected run outputs. These cases do not block the supported mappings and are not silently treated as completed.
+
+See [file output details](docs/file-output.md), [coverage and deferrals](docs/transformation-coverage.md), and the [deployment checklist](docs/deployment.md).
 
 ## Verification
 
-```powershell
-.\scripts\check-transformation-core.ps1 -JdkHome '<approved-jdk-home>' -YamlJar '<snakeyaml-jar>'
+```sh
+sh scripts/check-transformation-core.sh /opt/jdk-17 /opt/imdi/lib/snakeyaml-2.4.jar
 mvn test
 ```
 
-The core check script can run on an approved JDK 11+; the complete Maven application and integration tests require JDK 17. Tests cover source-file generation, transformed file records, KEEP_DV behavior, failed-run cleanup and restart handling. See [transformation coverage](docs/transformation-coverage.md).
+The standalone suite exercises complete file-engine runs across all eight families with synthetic native Bloomberg responses and verifies the configured commands and columns against schema fixtures extracted from the supplied output logs. It covers bulk expansion, KEEP_DV, grouping, escaping, metrics, identical retries, conflict protection and cleanup after truncated input. Matching real response/expected-output pairs are still required for final value-by-value acceptance. Full Spring tests require an approved JDK 17.

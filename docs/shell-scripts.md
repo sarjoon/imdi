@@ -29,7 +29,7 @@ sh tools/import-bloomberg-mapping.sh '/data/Bloomberg Field Mapping.xlsx' /data/
 sh tools/export-lookup-csv.sh /data/catalog-new.json /data/lookups-new.csv
 ```
 
-The importer defaults to MAIN_TBL and resolves supporting worksheet names through workbook relationships. Cached cell values are read without executing Excel formulas. Existing rule classification is retained. The optional third argument `--first-sheet` exists only to reproduce the older hidden Main snapshot for existing regression fixtures; use MAIN_TBL for current mapping maintenance.
+The importer defaults to MAIN_TBL and resolves supporting worksheet names through workbook relationships. Cached cell values are read without executing Excel formulas. Existing rule classification is retained. The optional third argument `--first-sheet` exists only to reproduce the older hidden Main snapshot on explicit request; use MAIN_TBL for current mapping maintenance.
 
 The exporter's arguments are optional: defaults are the project catalog.json and config/lookups.csv. Export to a new file before replacing operator-maintained lookup values. Both tools write UTF-8 files and accept paths containing spaces. `--help` prints usage without requiring dependencies.
 
@@ -39,4 +39,4 @@ The exporter's arguments are optional: defaults are the project catalog.json and
 sh scripts/check-transformation-core.sh /opt/jdk-17 /opt/imdi/lib/snakeyaml-2.4.jar
 ```
 
-The check script compiles the framework-independent Java core with --release 11 and runs all three check suites. Shell syntax, utility execution and the checks have been exercised using Git Bash on Windows; production Unix deployment should also run the checks with its approved JDK. The full Spring application tests still require an approved JDK 17.
+The check script compiles the framework-independent Java core with --release 11 and runs all four check suites. Shell syntax, utility execution and the checks have been exercised using Git Bash on Windows; production Unix deployment should also run the checks with its approved JDK. The full Spring application tests still require an approved JDK 17.

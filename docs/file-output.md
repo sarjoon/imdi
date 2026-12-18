@@ -1,45 +1,52 @@
-# Local TAP import files
+# Local file transformation
 
-Response processing reads native Bloomberg responses, resolves existing instruments with a configurable SELECT, applies a snapshot of the first workbook worksheet (`Main`), and writes local `aaa_imp` input files. It does not run `aaa_imp`, send SFTP, or issue business INSERTs. Spring Batch still uses its metadata database.
+The response loader uses MAIN_TBL rules from catalog.json. Java code evaluates source fields, constants, dates, numbers, lookups and OR/IF/CONCAT expressions. Explicit sample-derived file columns control output; TAP target metadata does not select columns or reject otherwise defined source rules. Columns containing only KEEP_DV are placeholders, not missing mappings. NULL_DV remains a separate explicit constant.
 
-Use `config/application-file-output.yml` with the existing Control-M launcher:
+## Eight manifests and twenty feeds
 
-```powershell
-.\scripts\run-imdi.ps1 --spring.config.additional-location=file:./config/application-file-output.yml --job=load-response --feed=equity-price-eu --businessDate=2024-02-02 --input=C:/input/equity-response.out
-```
+| Manifest | Physical output families |
+| --- | --- |
+| bonds-static.yml | BondBasic, BondIssuer, BondRating, BondSector |
+| bonds-price.yml | BondPrice, BondChrono, BondEvents |
+| funds-static.yml | FndShBasic, FndShIssuer, FndShSector |
+| funds-price.yml | FndShPrice, FndShChrono |
+| equity-static.yml | StockBasic, StockIssuer, StockSector |
+| equity-price.yml | StockPrice, StockChrono |
+| index-price.yml | IndexPrice |
+| rates-price.yml | RatePrice |
 
-Configure database environment variables as before. Replace the source SELECT and instrument lookup templates with production SQL. The lookup's `instrument_code` alias must now contain the identifier accepted by the destination `instr` attribute (the samples show numeric identifiers). The program requires exactly one nonblank result for each response security. `generate-soi` continues to use the feed's configurable SELECT.
+All regional feeds reference the appropriate manifest. Output filenames default to the family names, e.g. StockBasic.output. Names can be configured; the timestamp/session identifiers in the historical sample log names are not fabricated. All files are published in result-folder/{feed}-{date}/.
 
-## Confirmed layouts and limits
+MAIN_TBL has 107 groups. Every group has an explicit manifest route: 104 enabled, three disabled with reasons. Two extra disabled routes describe the auxiliary nature-9 bond and nature-8 stock instrument sections present in samples but without their own MAIN_TBL definitions. These auxiliary sections are not inferred from the normal fixed-income/stock rules.
 
-The supplied stock Ask Price and Beta samples establish command structure, attribute order, semicolon separator, trailing separators and KEEP_DV placeholders. No MSG execution-log lines are generated. Numeric values preserve decimal precision; dates are serialized as dd/MM/yyyy as in the samples. The sample SET DATEFORMAT declaration is retained verbatim, despite using a different date notation from its DAT lines; importer compatibility must be confirmed in acceptance testing.
+## Positional columns
 
-`mappings/bloomberg/files/equity-price.yml` contains one Ask Price output plus the first worksheet's ten StockChrono groups. Nine chronological groups are enabled. The dividend-yield group is disabled because it shares nature 24 with indicated gross yield; both cannot be enabled with the same destination-key. To select dividend yield instead, disable indicated gross yield and enable dividend yield. Its missing DIVIDEND_YIELD source produces KEEP_DV. This is an explicit configuration choice, not an assertion about production priority.
+A route defines dataset, filename, command and an ordered columns list. Each column defines attribute and exactly one of field or constant. Lists permit repeated DISCARD columns; dotted attributes and compound commands such as INSUPD synonym instrument are supported. Legacy attributes maps remain readable for existing deployment layouts.
 
-Main has no StockPrice group. The stock Ask Price layout explicitly reuses Main's BondPrice/Ask_Price source-field operations, consistent with the sample's PX_ASK, LAST_UPDATE_DT and exchange mapping. This adapter is visible in YAML and requires business acceptance. No Last Price or Low Price rule is inferred. Static and repeating schedules are not enabled until their physical layouts are supplied. The MAIN_TBL catalog remains as a reference for core regression checks; runtime defaults to the Main catalog.
+Multiple logical datasets may share a filename. Records are spooled per dataset and assembled in configured order, grouping adjacent equal command/attribute signatures into one section. This keeps price types and chronological natures together while allowing static, synonym, notepad and dividend sections in the same file. Whole-file rows are not accumulated in memory.
 
-The first-sheet snapshot is `catalog-main.json`; its source hash, worksheet and row numbers are retained. Import it again with:
+Files contain SET/CMD/ATT/DAT content; historical MSG/SUC/ERR importer-log text is never copied. Dates use dd/MM/yyyy and numerics retain decimal precision without thousands separators. Numeric representation may differ from the sample's optional grouping or omitted leading zero while retaining the same numeric value. The sample SET DATEFORMAT declaration is retained. Both format choices require acceptance in the consuming environment.
 
-```powershell
-.\tools\import-bloomberg-mapping.ps1 -Workbook 'C:\path\Bloomberg Field Mapping.xlsx' -FirstSheet -Output '.\src\main\resources\mappings\bloomberg\catalog-main.json'
-```
+The default suffix is three semicolons; notepad routes specify four, as observed. Name/note columns marked escape:true escape backslash and semicolon and flatten CR/LF to a space. This follows the sample's escaped semicolon convention and should be covered by consumer acceptance tests for free text. Other columns reject embedded record delimiters.
 
-Lookup values and format definitions are taken from their supporting workbook sheets; transformation rules come only from Main. The eight supplied Data_Fields files are under `mappings/bloomberg/Data_Fields`. A deployment may override the catalog, field-list and file-layout using file: resources.
+## Bulk records and missing values
 
-## KEEP_DV and failures
+Selected F15 columns decode Bloomberg two-dimensional bulk values and expand one record per bulk row. Call/put schedules, floating coupon history and stock dividend history are connected to file output. Bulk column formats and one-based positions come from MAIN_TBL.
 
-- A required source absent from the applicable Data_Fields list produces KEEP_DV for the affected attribute, even if the response happens to include it.
-- Blank or configured null-marker values serialize as KEEP_DV. Constants and processing dates continue to follow their rules.
-- Conditional rules evaluate the selected branch only. OR may use a valid available fallback.
-- A requested field missing from the response, malformed numeric/date, unknown lookup code, invalid instrument resolution, incomplete response or delimiter-containing value fails the run. These failures are not silently turned into KEEP_DV.
-- File layouts currently support scalar field evaluation. Bulk fields require dataset expansion and a confirmed repeating-record layout; they are not supported by this scalar adapter.
+empty-bulk is configurable as keep or skip. Supplied bulk routes use keep: absent/unrequested or configured-null bulk data produces one placeholder record, consistent with sample event records containing KEEP_DV. A populated valid bulk value produces its actual number of records. A requested field omitted from the response header, malformed bulk content, unknown lookup or malformed numeric/date fails the run.
+
+A source absent from Data_Fields produces KEEP_DV for its affected column. Blank/configured-null values also serialize as KEEP_DV. An OR fallback may use an available alternative, and IF evaluates only its selected branch. Constants and processing dates do not require Bloomberg field-list entries.
+
+## Deferrals
+
+DEFERRED.txt is generated for configured disabled routes and columns carrying a deferred explanation. It records schedule definitions, duplicate/competing yields, the floating spread placeholder and the two auxiliary sample sections. See transformation-coverage.md. Output is deliberately partial for these named cases; their business rules are not invented.
 
 ## Publication and restart
 
-Files are UTF-8 with LF line endings. `result-folder/{feed}-{date}/` is published by atomic directory rename only after the entire response has been parsed and writers closed. Consumers must ignore `.imdi-*` staging directories and read only published run directories. The filesystem must support atomic directory moves.
+The parser must finish successfully and all spool writers must close before files are assembled and the run directory is atomically renamed into place. Consumers must ignore .imdi-* staging directories. Failures remove staging content and publish no partial run. The filesystem must support atomic directory moves.
 
-No existing output is overwritten. An identical retry is accepted (for restart after publication but before Batch metadata commit); a retry with differing files fails. Archive a completed run directory before an explicitly authorized replacement run. Processing dates remain stable under the existing Spring Batch restart handling. Output filenames are configurable per logical dataset; the sample's production timestamp/session naming convention has not been inferred.
+An identical restart after publication is accepted; different existing output is never overwritten. This handles a failure between filesystem publication and Spring Batch metadata commit. Processing dates remain stable through the existing job restart handling. Changed lookup/configuration values can cause a retry to differ; use an explicitly managed replacement run rather than overwriting output automatically.
 
-## Verification
+## Maintenance
 
-`scripts/check-transformation-core.ps1` runs the existing 130 checks and additional file checks with an approved JDK 11+ runtime. `FileResponseLoaderTest` covers sample price/Beta records, SELECT-only access, identical retry, conflicting output protection and no publication for truncated input. Run the complete Maven suite with an approved JDK 17 before deployment; Java 17 is currently blocked by Windows Application Control on this workstation.
+Layouts are explicit deployment-editable YAML. When adopting changed workbook rules or output samples, review the selected fields, constants and positional columns together. src/test/resources/fixtures/sample-schemas.json contains header-only fixtures extracted from the supplied sample logs; update and review those fixtures if the agreed output contract changes. Run the full file-engine suite after every layout change. No log record values are used as Bloomberg input data.

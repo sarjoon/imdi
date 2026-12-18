@@ -1,137 +1,358 @@
-# Sample-confirmed layouts. Stock Ask Price explicitly reuses Main BondPrice/Ask_Price rules.
+# MAIN_TBL rules with explicit sample output columns; TAP metadata does not select columns.
 outputs:
-  - dataset: BondPrice/Ask_Price
-    filename: stock-ask-price.output
-    entity: instr_price
+  - dataset: "StockPrice/Ask_Price"
+    filename: "StockPrice.output"
     exchange-codification: true
-    attributes:
-      currency: currency
-      instr: identifier
-      market_third: stockExchange
-      DISCARD: "=KEEP_DV"
-      quote_d: quotationDate
-      quote_n: value
-      term_type: "=KEEP_DV"
-      third: provider
-      type: valueType
-  - dataset: StockChrono/Chrono_Alpha
-    filename: Chrono_Alpha.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-1"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_AvgDVTrd3M
-    filename: Chrono_AvgDVTrd3M.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-253"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_AvgDVTrd6M
-    filename: Chrono_AvgDVTrd6M.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-252"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_AvgVol3Mth
-    filename: Chrono_AvgVol3Mth.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-251"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_AvgVol6Mth
-    filename: Chrono_AvgVol6Mth.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-250"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_Beta
-    filename: Chrono_Beta.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-3"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_DivYield
-    filename: Chrono_DivYield.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-24"
-    enabled: false # Shares nature 24 with IndGrossYield; DIVIDEND_YIELD is absent from field list.
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_IndGrossYield
-    filename: Chrono_IndGrossYield.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-24"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_MarketCap
-    filename: Chrono_MarketCap.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-157"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
-  - dataset: StockChrono/Chrono_NoShares
-    filename: Chrono_NoShares.output
-    entity: instr_chrono
-    destination-key: "stock-chrono-5"
-    attributes:
-      currency: currency
-      instr: identifier
-      nature_e: dataNature
-      sub_nat_type: "=KEEP_DV"
-      third_party: provider
-      validity_d: validity
-      value_n: value
+    command: "INSUPD instr_price"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "market_third"
+        field: "stockExchange"
+      - attribute: "DISCARD"
+        constant: "KEEP_DV"
+      - attribute: "quote_d"
+        field: "quotationDate"
+      - attribute: "quote_n"
+        field: "value"
+      - attribute: "term_type"
+        constant: "KEEP_DV"
+      - attribute: "third"
+        field: "provider"
+      - attribute: "type"
+        field: "valueType"
+  - dataset: "StockPrice/Last_Price"
+    filename: "StockPrice.output"
+    exchange-codification: true
+    command: "INSUPD instr_price"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "market_third"
+        field: "stockExchange"
+      - attribute: "DISCARD"
+        constant: "KEEP_DV"
+      - attribute: "quote_d"
+        field: "quotationDate"
+      - attribute: "quote_n"
+        field: "value"
+      - attribute: "term_type"
+        constant: "KEEP_DV"
+      - attribute: "third"
+        field: "provider"
+      - attribute: "type"
+        field: "valueType"
+  - dataset: "StockPrice/Low_Price"
+    filename: "StockPrice.output"
+    exchange-codification: true
+    command: "INSUPD instr_price"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "market_third"
+        field: "stockExchange"
+      - attribute: "DISCARD"
+        constant: "KEEP_DV"
+      - attribute: "quote_d"
+        field: "quotationDate"
+      - attribute: "quote_n"
+        field: "value"
+      - attribute: "term_type"
+        constant: "KEEP_DV"
+      - attribute: "third"
+        field: "provider"
+      - attribute: "type"
+        field: "valueType"
+  - dataset: "StockChrono/Chrono_Alpha"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-1"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_AvgDVTrd3M"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-253"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_AvgDVTrd6M"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-252"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_AvgVol3Mth"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-251"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_AvgVol6Mth"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-250"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_Beta"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-3"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_DivYield"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-24"
+    enabled: false
+    reason: "Shares nature 24 with IndGrossYield; use one route until precedence is confirmed."
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_EarnShare"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-8"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_IndGrossYield"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-24"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_MarketCap"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-157"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_NoShares"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-5"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_OasDuration"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-200"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_Per"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-15"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_Volatility"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-17"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"
+  - dataset: "StockChrono/Chrono_Volume"
+    filename: "StockChrono.output"
+    destination-key: "StockChrono-nature-20"
+    command: "INSUPD instr_chrono"
+    columns:
+      - attribute: "currency"
+        field: "currency"
+      - attribute: "instr"
+        field: "identifier"
+      - attribute: "nature_e"
+        field: "dataNature"
+      - attribute: "sub_nat_type"
+        constant: "KEEP_DV"
+      - attribute: "third_party"
+        field: "provider"
+      - attribute: "validity_d"
+        field: "validity"
+      - attribute: "value_n"
+        field: "value"

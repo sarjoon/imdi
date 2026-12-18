@@ -84,8 +84,56 @@ public final class WorkbookTransformer {
     }
     /** File output evaluates only configured destination fields, including legacy helper rules. */
     public Object evaluateFileField(String dataset, String field, Map<String, String> source, Context context) {
-        try { return evaluateField(dataset, field, source, context); }
+        try { return new Evaluator(catalog.rules(dataset), source, context, Map.of(), 0, true).field(field); }
         catch (MissingSource e) { return "KEEP_DV"; }
+    }
+    /** Evaluate explicit file columns; TAP target metadata does not select or reject these fields. */
+    public int transformFileFields(String dataset, Collection<String> fields, Map<String, String> source,
+                                   Context context, boolean keepEmptyBulk, Consumer<Map<String, Object>> consumer) {
+        List<WorkbookCatalog.Rule> definitions = catalog.rules(dataset);
+        Map<String, WorkbookCatalog.Rule> byName = new LinkedHashMap<>();
+        definitions.forEach(rule -> byName.put(rule.field, rule));
+        Set<String> needed = new LinkedHashSet<>();
+        for (String field : fields) dependencies(field, byName, needed, new HashSet<>());
+        Map<String, List<List<String>>> bulk = new LinkedHashMap<>();
+        for (String field : needed) {
+            WorkbookCatalog.Rule rule = byName.get(field);
+            if (!rule.format.equals("F15") || bulk.containsKey(rule.source)) continue;
+            String value;
+            try { value = raw(rule, source, context); } catch (MissingSource e) { value = null; }
+            bulk.put(rule.source, value == null ? List.of() : BloombergBulk.decode(value));
+        }
+        int count = bulk.isEmpty() ? 1 : bulk.values().iterator().next().size();
+        for (List<List<String>> rows : bulk.values())
+            if (rows.size() != count) throw new IllegalArgumentException("Bulk row count mismatch in " + dataset);
+        boolean empty = !bulk.isEmpty() && count == 0;
+        if (empty && keepEmptyBulk) count = 1;
+        for (int i = 0; i < count; i++) {
+            Evaluator evaluator = new Evaluator(definitions, source, context, bulk, empty ? -1 : i, true);
+            Map<String, Object> values = new LinkedHashMap<>();
+            for (String field : fields) {
+                try { values.put(field, evaluator.field(field)); }
+                catch (MissingSource e) { values.put(field, "KEEP_DV"); }
+            }
+            consumer.accept(values);
+        }
+        return count;
+    }
+    private static void dependencies(String field, Map<String, WorkbookCatalog.Rule> definitions,
+                                     Set<String> needed, Set<String> visiting) {
+        if (needed.contains(field)) return;
+        WorkbookCatalog.Rule rule = definitions.get(field);
+        if (rule == null) throw new IllegalArgumentException("Unknown workbook field: " + field);
+        if (!visiting.add(field)) throw failure(rule, "Cyclic workbook dependency", null);
+        if (rule.format.equals("F22")) {
+            List<String> operands = arguments(rule.defaultValue);
+            for (int i = 0; i < operands.size(); i++) {
+                if (rule.source.equals("IF") && i == 1) continue;
+                String token = operands.get(i).trim();
+                if (!(token.startsWith("\"") && token.endsWith("\""))) dependencies(token, definitions, needed, visiting);
+            }
+        }
+        visiting.remove(field); needed.add(field);
     }
     private static final class MissingSource extends IllegalArgumentException { }
     public static String parameter(String value) { return value.replaceAll("[^A-Za-z0-9_]", "_"); }
@@ -96,12 +144,18 @@ public final class WorkbookTransformer {
         private final Context context;
         private final Map<String, List<List<String>>> bulk;
         private final int bulkIndex;
+        private final boolean fileMode;
         private final Map<String, Object> cache = new HashMap<>();
         private final Set<String> evaluating = new HashSet<>();
         Evaluator(List<WorkbookCatalog.Rule> definitions, Map<String, String> source, Context context,
                   Map<String, List<List<String>>> bulk, int bulkIndex) {
+            this(definitions, source, context, bulk, bulkIndex, false);
+        }
+        Evaluator(List<WorkbookCatalog.Rule> definitions, Map<String, String> source, Context context,
+                  Map<String, List<List<String>>> bulk, int bulkIndex, boolean fileMode) {
             for (WorkbookCatalog.Rule rule : definitions) rules.put(rule.field, rule);
             this.source = source; this.context = context; this.bulk = bulk; this.bulkIndex = bulkIndex;
+            this.fileMode = fileMode;
         }
         Object field(String name) {
             if (cache.containsKey(name)) return cache.get(name);
@@ -109,7 +163,7 @@ public final class WorkbookTransformer {
             if (rule == null) throw new IllegalArgumentException("Unknown workbook dependency: " + name);
             if (!evaluating.add(name)) throw failure(rule, "Cyclic workbook dependency", null);
             try {
-                if (rule.status.equals("UNRESOLVED")) throw failure(rule, "Unresolved workbook rule", null);
+                if (!fileMode && rule.status.equals("UNRESOLVED")) throw failure(rule, "Unresolved workbook rule", null);
                 Object result = evaluate(rule);
                 cache.put(name, result);
                 return result;
@@ -127,6 +181,7 @@ public final class WorkbookTransformer {
                     return value == null ? null : catalog.lookup(rule.lookup, value.trim());
                 }
                 case "F15": {
+                    if (bulkIndex < 0) return null;
                     List<List<String>> rows = bulk.get(rule.source);
                     if (rows == null) throw new IllegalArgumentException("Bulk field requires dataset expansion");
                     int column = Integer.parseInt(rule.bulkNumber) - 1;

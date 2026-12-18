@@ -1,0 +1,680 @@
+{
+    "BondSector":  [
+                       {
+                           "command":  "INSUPD sector_attrib instrument",
+                           "attributes":  [
+                                              "sector.codification",
+                                              "codification.entity",
+                                              "codification",
+                                              "entity",
+                                              "object",
+                                              "sector",
+                                              "validity_d"
+                                          ],
+                           "signature":  "INSUPD sector_attrib instrument|sector.codification|codification.entity|codification|entity|object|sector|validity_d"
+                       }
+                   ],
+    "StockSector":  [
+                        {
+                            "command":  "INSUPD sector_attrib instrument",
+                            "attributes":  [
+                                               "sector.codification",
+                                               "codification.entity",
+                                               "codification",
+                                               "entity",
+                                               "object",
+                                               "sector",
+                                               "validity_d"
+                                           ],
+                            "signature":  "INSUPD sector_attrib instrument|sector.codification|codification.entity|codification|entity|object|sector|validity_d"
+                        }
+                    ],
+    "FndShIssuer":  [
+                        {
+                            "command":  "INSUPD third_party",
+                            "attributes":  [
+                                               "active_f",
+                                               "DISCARD",
+                                               "client_f",
+                                               "code",
+                                               "currency",
+                                               "custodian_f",
+                                               "DISCARD",
+                                               "denom",
+                                               "e_mail_address_c",
+                                               "fax_c",
+                                               "index_instr",
+                                               "intermediary_f",
+                                               "issuer_f",
+                                               "language",
+                                               "DISCARD",
+                                               "market_f",
+                                               "name",
+                                               "phone_c",
+                                               "resid_geo",
+                                               "risk_geo",
+                                               "tax_geo",
+                                               "telex_c",
+                                               "type",
+                                               "DISCARD"
+                                           ],
+                            "signature":  "INSUPD third_party|active_f|DISCARD|client_f|code|currency|custodian_f|DISCARD|denom|e_mail_address_c|fax_c|index_instr|intermediary_f|issuer_f|language|DISCARD|market_f|name|phone_c|resid_geo|risk_geo|tax_geo|telex_c|type|DISCARD"
+                        }
+                    ],
+    "StockPrice":  [
+                       {
+                           "command":  "INSUPD instr_price",
+                           "attributes":  [
+                                              "currency",
+                                              "instr",
+                                              "market_third",
+                                              "DISCARD",
+                                              "quote_d",
+                                              "quote_n",
+                                              "term_type",
+                                              "third",
+                                              "type"
+                                          ],
+                           "signature":  "INSUPD instr_price|currency|instr|market_third|DISCARD|quote_d|quote_n|term_type|third|type"
+                       }
+                   ],
+    "BondEvents":  [
+                       {
+                           "command":  "INSUPD iss_redm_event",
+                           "attributes":  [
+                                              "announce_d",
+                                              "begin_d",
+                                              "code",
+                                              "currency",
+                                              "effective_d",
+                                              "end_d",
+                                              "fixed_exch_rate",
+                                              "freq_n",
+                                              "freq_unit_e",
+                                              "instr",
+                                              "nature_e",
+                                              "notice_day_n",
+                                              "proportion_p",
+                                              "quote_n",
+                                              "validity_d"
+                                          ],
+                           "signature":  "INSUPD iss_redm_event|announce_d|begin_d|code|currency|effective_d|end_d|fixed_exch_rate|freq_n|freq_unit_e|instr|nature_e|notice_day_n|proportion_p|quote_n|validity_d"
+                       }
+                   ],
+    "StockIssuer":  [
+                        {
+                            "command":  "INSUPD third_party",
+                            "attributes":  [
+                                               "active_f",
+                                               "DISCARD",
+                                               "client_f",
+                                               "code",
+                                               "currency",
+                                               "custodian_f",
+                                               "DISCARD",
+                                               "denom",
+                                               "e_mail_address_c",
+                                               "fax_c",
+                                               "index_instr",
+                                               "intermediary_f",
+                                               "issuer_f",
+                                               "language",
+                                               "DISCARD",
+                                               "market_f",
+                                               "name",
+                                               "phone_c",
+                                               "resid_geo",
+                                               "risk_geo",
+                                               "tax_geo",
+                                               "telex_c",
+                                               "type",
+                                               "DISCARD"
+                                           ],
+                            "signature":  "INSUPD third_party|active_f|DISCARD|client_f|code|currency|custodian_f|DISCARD|denom|e_mail_address_c|fax_c|index_instr|intermediary_f|issuer_f|language|DISCARD|market_f|name|phone_c|resid_geo|risk_geo|tax_geo|telex_c|type|DISCARD"
+                        }
+                    ],
+    "StockChrono":  [
+                        {
+                            "command":  "INSUPD instr_chrono",
+                            "attributes":  [
+                                               "currency",
+                                               "instr",
+                                               "nature_e",
+                                               "sub_nat_type",
+                                               "third_party",
+                                               "validity_d",
+                                               "value_n"
+                                           ],
+                            "signature":  "INSUPD instr_chrono|currency|instr|nature_e|sub_nat_type|third_party|validity_d|value_n"
+                        }
+                    ],
+    "BondChrono":  [
+                       {
+                           "command":  "INSUPD instr_chrono",
+                           "attributes":  [
+                                              "currency",
+                                              "instr",
+                                              "nature_e",
+                                              "sub_nat_type",
+                                              "third_party",
+                                              "validity_d",
+                                              "value_n"
+                                          ],
+                           "signature":  "INSUPD instr_chrono|currency|instr|nature_e|sub_nat_type|third_party|validity_d|value_n"
+                       }
+                   ],
+    "StockBasic":  [
+                       {
+                           "command":  "INSUPD instrument",
+                           "attributes":  [
+                                              "active_f",
+                                              "code",
+                                              "denom",
+                                              "euro_conv_d",
+                                              "euro_conv_rule_e",
+                                              "index_base_d",
+                                              "index_base_n",
+                                              "index_calc_rule_e",
+                                              "index_div_n",
+                                              "index_forex_f",
+                                              "index_return_type_e",
+                                              "index_time_rule_e",
+                                              "DISCARD",
+                                              "market_third",
+                                              "min_trade_qty_n",
+                                              "name",
+                                              "nature_e",
+                                              "negociable_f",
+                                              "new_euro_instr",
+                                              "odd_lot_qty_n",
+                                              "price_calc_rule_e",
+                                              "provider_third",
+                                              "ref_curr",
+                                              "risk_geo",
+                                              "risk_nature_e",
+                                              "subtype",
+                                              "tax_geo",
+                                              "tick_size_n",
+                                              "type",
+                                              "val_rule_e",
+                                              "ud_nexus_status_e",
+                                              "DISCARD",
+                                              "ud_bb_market_sector_c"
+                                          ],
+                           "signature":  "INSUPD instrument|active_f|code|denom|euro_conv_d|euro_conv_rule_e|index_base_d|index_base_n|index_calc_rule_e|index_div_n|index_forex_f|index_return_type_e|index_time_rule_e|DISCARD|market_third|min_trade_qty_n|name|nature_e|negociable_f|new_euro_instr|odd_lot_qty_n|price_calc_rule_e|provider_third|ref_curr|risk_geo|risk_nature_e|subtype|tax_geo|tick_size_n|type|val_rule_e|ud_nexus_status_e|DISCARD|ud_bb_market_sector_c"
+                       },
+                       {
+                           "command":  "INSUPD instrument",
+                           "attributes":  [
+                                              "active_f",
+                                              "cap_tax_rate_p",
+                                              "code",
+                                              "DISCARD",
+                                              "euro_conv_d",
+                                              "euro_conv_rule_e",
+                                              "face_value_n",
+                                              "index_instr",
+                                              "ud_bb_issuer_third",
+                                              "DISCARD",
+                                              "market_third",
+                                              "min_trade_qty_n",
+                                              "DISCARD",
+                                              "nature_e",
+                                              "negociable_f",
+                                              "new_euro_instr",
+                                              "odd_lot_qty_n",
+                                              "pay_freq_n",
+                                              "pay_freq_unit_e",
+                                              "price_calc_rule_e",
+                                              "provider_third",
+                                              "ref_curr",
+                                              "risk_geo",
+                                              "risk_nature_e",
+                                              "subtype",
+                                              "tax_geo",
+                                              "tax_rate_p",
+                                              "tick_size_n",
+                                              "type",
+                                              "val_rule_e",
+                                              "vote_qty_n",
+                                              "ud_bb_security_typ_c",
+                                              "ud_nexus_status_e",
+                                              "ud_is_pref_shares_f",
+                                              "ud_is_etf_f",
+                                              "ud_bb_market_sector_c",
+                                              "ud_fund_type_c",
+                                              "ud_cast_p_name_c",
+                                              "ud_deri_based_f",
+                                              "ud_fund_acf_c",
+                                              "ud_1st_linked_c",
+                                              "ud_long_name_t"
+                                          ],
+                           "signature":  "INSUPD instrument|active_f|cap_tax_rate_p|code|DISCARD|euro_conv_d|euro_conv_rule_e|face_value_n|index_instr|ud_bb_issuer_third|DISCARD|market_third|min_trade_qty_n|DISCARD|nature_e|negociable_f|new_euro_instr|odd_lot_qty_n|pay_freq_n|pay_freq_unit_e|price_calc_rule_e|provider_third|ref_curr|risk_geo|risk_nature_e|subtype|tax_geo|tax_rate_p|tick_size_n|type|val_rule_e|vote_qty_n|ud_bb_security_typ_c|ud_nexus_status_e|ud_is_pref_shares_f|ud_is_etf_f|ud_bb_market_sector_c|ud_fund_type_c|ud_cast_p_name_c|ud_deri_based_f|ud_fund_acf_c|ud_1st_linked_c|ud_long_name_t"
+                       },
+                       {
+                           "command":  "INSUPD synonym instrument",
+                           "attributes":  [
+                                              "code",
+                                              "codification",
+                                              "entity",
+                                              "object"
+                                          ],
+                           "signature":  "INSUPD synonym instrument|code|codification|entity|object"
+                       },
+                       {
+                           "command":  "INSUPD notepad instrument",
+                           "attributes":  [
+                                              "entity",
+                                              "note_c",
+                                              "note_d",
+                                              "object",
+                                              "title_c",
+                                              "type",
+                                              "user"
+                                          ],
+                           "signature":  "INSUPD notepad instrument|entity|note_c|note_d|object|title_c|type|user"
+                       },
+                       {
+                           "command":  "INSUPD income_event",
+                           "attributes":  [
+                                              "begin_d",
+                                              "code",
+                                              "currency",
+                                              "div_projection_f",
+                                              "dividend_n",
+                                              "first_coup_d",
+                                              "first_ex_d",
+                                              "fixed_exch_rate",
+                                              "instr",
+                                              "last_pay_d",
+                                              "validity_d"
+                                          ],
+                           "signature":  "INSUPD income_event|begin_d|code|currency|div_projection_f|dividend_n|first_coup_d|first_ex_d|fixed_exch_rate|instr|last_pay_d|validity_d"
+                       }
+                   ],
+    "FndShPrice":  [
+                       {
+                           "command":  "INSUPD instr_price",
+                           "attributes":  [
+                                              "currency",
+                                              "instr",
+                                              "market_third",
+                                              "DISCARD",
+                                              "quote_d",
+                                              "quote_n",
+                                              "term_type",
+                                              "third",
+                                              "type"
+                                          ],
+                           "signature":  "INSUPD instr_price|currency|instr|market_third|DISCARD|quote_d|quote_n|term_type|third|type"
+                       }
+                   ],
+    "BondRating":  [
+                       {
+                           "command":  "INSUPD rating_attrib instrument",
+                           "attributes":  [
+                                              "rating.codification",
+                                              "codification.entity",
+                                              "begin_d",
+                                              "codification",
+                                              "entity",
+                                              "object",
+                                              "rating"
+                                          ],
+                           "signature":  "INSUPD rating_attrib instrument|rating.codification|codification.entity|begin_d|codification|entity|object|rating"
+                       }
+                   ],
+    "IndexPrice":  [
+                       {
+                           "command":  "INSUPD instr_price",
+                           "attributes":  [
+                                              "currency",
+                                              "instr",
+                                              "market_third",
+                                              "DISCARD",
+                                              "quote_d",
+                                              "quote_n",
+                                              "term_type",
+                                              "third",
+                                              "type"
+                                          ],
+                           "signature":  "INSUPD instr_price|currency|instr|market_third|DISCARD|quote_d|quote_n|term_type|third|type"
+                       }
+                   ],
+    "BondIssuer":  [
+                       {
+                           "command":  "INSUPD third_party",
+                           "attributes":  [
+                                              "active_f",
+                                              "DISCARD",
+                                              "client_f",
+                                              "code",
+                                              "currency",
+                                              "custodian_f",
+                                              "DISCARD",
+                                              "denom",
+                                              "e_mail_address_c",
+                                              "fax_c",
+                                              "index_instr",
+                                              "intermediary_f",
+                                              "issuer_f",
+                                              "language",
+                                              "DISCARD",
+                                              "market_f",
+                                              "name",
+                                              "phone_c",
+                                              "resid_geo",
+                                              "risk_geo",
+                                              "tax_geo",
+                                              "telex_c",
+                                              "type",
+                                              "DISCARD"
+                                          ],
+                           "signature":  "INSUPD third_party|active_f|DISCARD|client_f|code|currency|custodian_f|DISCARD|denom|e_mail_address_c|fax_c|index_instr|intermediary_f|issuer_f|language|DISCARD|market_f|name|phone_c|resid_geo|risk_geo|tax_geo|telex_c|type|DISCARD"
+                       }
+                   ],
+    "RatePrice":  [
+                      {
+                          "command":  "INSUPD instr_price",
+                          "attributes":  [
+                                             "currency",
+                                             "instr",
+                                             "market_third",
+                                             "DISCARD",
+                                             "quote_d",
+                                             "quote_n",
+                                             "term_type",
+                                             "third",
+                                             "type"
+                                         ],
+                          "signature":  "INSUPD instr_price|currency|instr|market_third|DISCARD|quote_d|quote_n|term_type|third|type"
+                      }
+                  ],
+    "FndShBasic":  [
+                       {
+                           "command":  "INSUPD instrument",
+                           "attributes":  [
+                                              "active_f",
+                                              "cap_tax_rate_p",
+                                              "code",
+                                              "DISCARD",
+                                              "euro_conv_d",
+                                              "euro_conv_rule_e",
+                                              "face_value_n",
+                                              "index_instr",
+                                              "ud_bb_issuer_third",
+                                              "DISCARD",
+                                              "market_third",
+                                              "min_trade_qty_n",
+                                              "DISCARD",
+                                              "nature_e",
+                                              "negociable_f",
+                                              "new_euro_instr",
+                                              "odd_lot_qty_n",
+                                              "pay_freq_n",
+                                              "pay_freq_unit_e",
+                                              "price_calc_rule_e",
+                                              "provider_third",
+                                              "ref_curr",
+                                              "risk_geo",
+                                              "risk_nature_e",
+                                              "subtype",
+                                              "tax_geo",
+                                              "tax_rate_p",
+                                              "tick_size_n",
+                                              "type",
+                                              "val_rule_e",
+                                              "vote_qty_n",
+                                              "ud_nexus_status_e",
+                                              "DISCARD",
+                                              "DISCARD",
+                                              "DISCARD",
+                                              "last_trade_d",
+                                              "end_d",
+                                              "ud_bb_market_sector_c",
+                                              "ud_fund_type_c",
+                                              "ud_pcomp_name_c",
+                                              "ud_ult_pcomp_c",
+                                              "ud_long_name_t"
+                                          ],
+                           "signature":  "INSUPD instrument|active_f|cap_tax_rate_p|code|DISCARD|euro_conv_d|euro_conv_rule_e|face_value_n|index_instr|ud_bb_issuer_third|DISCARD|market_third|min_trade_qty_n|DISCARD|nature_e|negociable_f|new_euro_instr|odd_lot_qty_n|pay_freq_n|pay_freq_unit_e|price_calc_rule_e|provider_third|ref_curr|risk_geo|risk_nature_e|subtype|tax_geo|tax_rate_p|tick_size_n|type|val_rule_e|vote_qty_n|ud_nexus_status_e|DISCARD|DISCARD|DISCARD|last_trade_d|end_d|ud_bb_market_sector_c|ud_fund_type_c|ud_pcomp_name_c|ud_ult_pcomp_c|ud_long_name_t"
+                       },
+                       {
+                           "command":  "INSUPD synonym instrument",
+                           "attributes":  [
+                                              "code",
+                                              "codification",
+                                              "entity",
+                                              "object"
+                                          ],
+                           "signature":  "INSUPD synonym instrument|code|codification|entity|object"
+                       },
+                       {
+                           "command":  "INSUPD notepad instrument",
+                           "attributes":  [
+                                              "entity",
+                                              "note_c",
+                                              "note_d",
+                                              "object",
+                                              "title_c",
+                                              "type",
+                                              "user"
+                                          ],
+                           "signature":  "INSUPD notepad instrument|entity|note_c|note_d|object|title_c|type|user"
+                       }
+                   ],
+    "FndShSector":  [
+                        {
+                            "command":  "INSUPD sector_attrib instrument",
+                            "attributes":  [
+                                               "sector.codification",
+                                               "codification.entity",
+                                               "codification",
+                                               "entity",
+                                               "object",
+                                               "sector",
+                                               "validity_d"
+                                           ],
+                            "signature":  "INSUPD sector_attrib instrument|sector.codification|codification.entity|codification|entity|object|sector|validity_d"
+                        }
+                    ],
+    "BondBasic":  [
+                      {
+                          "command":  "INSUPD instrument",
+                          "attributes":  [
+                                             "accrual_rule_e",
+                                             "active_f",
+                                             "calendar",
+                                             "code",
+                                             "default_f",
+                                             "denom",
+                                             "euro_conv_d",
+                                             "euro_conv_rule_e",
+                                             "fixing_rule_freq_n",
+                                             "fixing_rule_freq_unit_e",
+                                             "interest_rate_conv_e",
+                                             "issuer_third",
+                                             "log_distr_f",
+                                             "main_business_entity",
+                                             "market_third",
+                                             "min_trade_qty_n",
+                                             "name",
+                                             "nature_e",
+                                             "negociable_f",
+                                             "new_euro_instr",
+                                             "odd_lot_qty_n",
+                                             "pay_freq_n",
+                                             "pay_freq_unit_e",
+                                             "price_calc_rule_e",
+                                             "provider_third",
+                                             "rate_freq_n",
+                                             "rate_freq_unit_e",
+                                             "ref_curr",
+                                             "risk_geo",
+                                             "risk_nature_e",
+                                             "sub_nat_e",
+                                             "subtype",
+                                             "tax_geo",
+                                             "tick_size_n",
+                                             "type",
+                                             "val_rule_e",
+                                             "yield_curve_instr"
+                                         ],
+                          "signature":  "INSUPD instrument|accrual_rule_e|active_f|calendar|code|default_f|denom|euro_conv_d|euro_conv_rule_e|fixing_rule_freq_n|fixing_rule_freq_unit_e|interest_rate_conv_e|issuer_third|log_distr_f|main_business_entity|market_third|min_trade_qty_n|name|nature_e|negociable_f|new_euro_instr|odd_lot_qty_n|pay_freq_n|pay_freq_unit_e|price_calc_rule_e|provider_third|rate_freq_n|rate_freq_unit_e|ref_curr|risk_geo|risk_nature_e|sub_nat_e|subtype|tax_geo|tick_size_n|type|val_rule_e|yield_curve_instr"
+                      },
+                      {
+                          "command":  "INSUPD instrument",
+                          "attributes":  [
+                                             "accrual_rule_e",
+                                             "accrued_int_f",
+                                             "active_f",
+                                             "ai_round_rule_e",
+                                             "ai_round_unit_e",
+                                             "begin_d",
+                                             "cap_tax_rate_p",
+                                             "code",
+                                             "dated_d",
+                                             "DISCARD",
+                                             "effective_d",
+                                             "end_d",
+                                             "DISCARD",
+                                             "euro_conv_d",
+                                             "euro_conv_rule_e",
+                                             "face_value_n",
+                                             "first_coup_d",
+                                             "first_ex_d",
+                                             "interest_rate_p",
+                                             "issue_quote_n",
+                                             "issue_qty_n",
+                                             "ud_bb_issuer_third",
+                                             "last_coup_d",
+                                             "DISCARD",
+                                             "market_third",
+                                             "min_trade_qty_n",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "negociable_f",
+                                             "new_euro_instr",
+                                             "odd_lot_qty_n",
+                                             "pay_freq_n",
+                                             "pay_freq_unit_e",
+                                             "DISCARD",
+                                             "provider_third",
+                                             "redemp_quote_n",
+                                             "ref_curr",
+                                             "risk_geo",
+                                             "risk_nature_e",
+                                             "sub_nat_e",
+                                             "subtype",
+                                             "tax_geo",
+                                             "tax_rate_p",
+                                             "tick_size_n",
+                                             "type",
+                                             "unit_ai_round_f",
+                                             "val_rule_e",
+                                             "yield_curve_instr",
+                                             "ud_nexus_status_e",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "DISCARD",
+                                             "eom_e",
+                                             "business_day_conv_e",
+                                             "ud_is_convertible_f",
+                                             "ud_is_callable_f",
+                                             "ud_is_putable_f",
+                                             "ud_is_pref_shares_f",
+                                             "ud_bb_market_sector_c",
+                                             "ud_is_perpetual_f",
+                                             "ud_is_floater_f",
+                                             "ud_bond_rank_c",
+                                             "ud_fund_type_c",
+                                             "ud_cast_p_name_c",
+                                             "ud_guarantor1_c",
+                                             "ud_is_cd_f",
+                                             "ud_non_ve_f",
+                                             "ud_extendible_f",
+                                             "ud_hybrid_f",
+                                             "ud_long_name_t"
+                                         ],
+                          "signature":  "INSUPD instrument|accrual_rule_e|accrued_int_f|active_f|ai_round_rule_e|ai_round_unit_e|begin_d|cap_tax_rate_p|code|dated_d|DISCARD|effective_d|end_d|DISCARD|euro_conv_d|euro_conv_rule_e|face_value_n|first_coup_d|first_ex_d|interest_rate_p|issue_quote_n|issue_qty_n|ud_bb_issuer_third|last_coup_d|DISCARD|market_third|min_trade_qty_n|DISCARD|DISCARD|negociable_f|new_euro_instr|odd_lot_qty_n|pay_freq_n|pay_freq_unit_e|DISCARD|provider_third|redemp_quote_n|ref_curr|risk_geo|risk_nature_e|sub_nat_e|subtype|tax_geo|tax_rate_p|tick_size_n|type|unit_ai_round_f|val_rule_e|yield_curve_instr|ud_nexus_status_e|DISCARD|DISCARD|DISCARD|DISCARD|DISCARD|DISCARD|DISCARD|DISCARD|DISCARD|DISCARD|eom_e|business_day_conv_e|ud_is_convertible_f|ud_is_callable_f|ud_is_putable_f|ud_is_pref_shares_f|ud_bb_market_sector_c|ud_is_perpetual_f|ud_is_floater_f|ud_bond_rank_c|ud_fund_type_c|ud_cast_p_name_c|ud_guarantor1_c|ud_is_cd_f|ud_non_ve_f|ud_extendible_f|ud_hybrid_f|ud_long_name_t"
+                      },
+                      {
+                          "command":  "INSUPD synonym instrument",
+                          "attributes":  [
+                                             "code",
+                                             "codification",
+                                             "entity",
+                                             "object"
+                                         ],
+                          "signature":  "INSUPD synonym instrument|code|codification|entity|object"
+                      },
+                      {
+                          "command":  "INSUPD notepad instrument",
+                          "attributes":  [
+                                             "entity",
+                                             "note_c",
+                                             "note_d",
+                                             "object",
+                                             "title_c",
+                                             "type",
+                                             "user"
+                                         ],
+                          "signature":  "INSUPD notepad instrument|entity|note_c|note_d|object|title_c|type|user"
+                      },
+                      {
+                          "command":  "INSUPD interest_cond",
+                          "attributes":  [
+                                             "begin_d",
+                                             "end_d",
+                                             "instr",
+                                             "int_calc_rule_e",
+                                             "interest_rate_p",
+                                             "DISCARD",
+                                             "validity_d"
+                                         ],
+                          "signature":  "INSUPD interest_cond|begin_d|end_d|instr|int_calc_rule_e|interest_rate_p|DISCARD|validity_d"
+                      },
+                      {
+                          "command":  "INSUPD interest_cond",
+                          "attributes":  [
+                                             "add_margin_p",
+                                             "begin_d",
+                                             "bench_instr",
+                                             "end_d",
+                                             "first_bench_d",
+                                             "first_reset_d",
+                                             "instr",
+                                             "int_calc_rule_e",
+                                             "interest_rate_p",
+                                             "max_int_p",
+                                             "min_int_p",
+                                             "reset_freq_n",
+                                             "reset_freq_unit_e",
+                                             "validity_d"
+                                         ],
+                          "signature":  "INSUPD interest_cond|add_margin_p|begin_d|bench_instr|end_d|first_bench_d|first_reset_d|instr|int_calc_rule_e|interest_rate_p|max_int_p|min_int_p|reset_freq_n|reset_freq_unit_e|validity_d"
+                      }
+                  ],
+    "FndShChrono":  [
+                        {
+                            "command":  "INSUPD instr_chrono",
+                            "attributes":  [
+                                               "currency",
+                                               "instr",
+                                               "nature_e",
+                                               "sub_nat_type",
+                                               "third_party",
+                                               "validity_d",
+                                               "value_n"
+                                           ],
+                            "signature":  "INSUPD instr_chrono|currency|instr|nature_e|sub_nat_type|third_party|validity_d|value_n"
+                        }
+                    ]
+}

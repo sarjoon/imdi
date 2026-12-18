@@ -34,7 +34,7 @@ public class ImdiProperties {
         private String dataType;
         private String market;
         private String selectSql = "";
-        private String catalog = "classpath:mappings/bloomberg/catalog-main.json";
+        private String catalog = "classpath:mappings/bloomberg/catalog.json";
         private String instrumentLookupSql = "";
         private java.util.List<String> nullValues = new java.util.ArrayList<>();
         private Path outbound;

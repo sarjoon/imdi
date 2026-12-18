@@ -43,25 +43,20 @@ public final class FileOutputChecks {
                 Map.of("PRICING_SOURCE", "BVN3"), bvalContext).equals("KEEP_DV"), "Missing selected branch keeps destination");
         Path layout = Path.of(args[0]).getParent().resolve("files/equity-price.yml");
         try (var input = Files.newInputStream(layout)) {
-            var options = new org.yaml.snakeyaml.LoaderOptions();
-            Map<?, ?> config = new org.yaml.snakeyaml.Yaml(new org.yaml.snakeyaml.constructor.SafeConstructor(options)).load(input);
             Set<String> keys = new HashSet<>();
             int enabled = 0;
-            for (Object item : (List<?>) config.get("outputs")) {
-                Map<?, ?> output = (Map<?, ?>) item;
-                if (Boolean.FALSE.equals(output.get("enabled"))) continue;
+            for (FileTransformationEngine.Route output : FileTransformationEngine.readLayout(input, catalog)) {
+                if (!output.enabled) continue;
                 enabled++;
-                if (output.containsKey("destination-key")) check(keys.add(output.get("destination-key").toString()), "Unique destination nature");
-                for (Object spec : ((Map<?, ?>) output.get("attributes")).values()) {
-                    if (!spec.toString().startsWith("=")) {
+                if (output.destinationKey != null) check(keys.add(output.destinationKey), "Unique destination nature");
+                for (String spec : output.fields()) {
                         // Empty requested set exercises all missing-source fallbacks without inventing response data.
                         var missingContext = new WorkbookTransformer.Context("675022", LocalDate.of(2024, 2, 2), List.of(), Set.of());
-                        check(transformer.evaluateFileField(output.get("dataset").toString(), spec.toString(), Map.of(), missingContext) != null,
+                        check(!TapImportFile.format(transformer.evaluateFileField(output.dataset, spec, Map.of(), missingContext)).isBlank(),
                                 "Configured field resolves or keeps destination");
-                    }
                 }
             }
-            check(enabled == 10, "All ten configured sample-based outputs checked");
+            check(enabled == 17, "Three stock prices and fourteen chronological routes checked");
         }
         Path file = Files.createTempDirectory("imdi-output-check-").resolve("price.output");
         try {

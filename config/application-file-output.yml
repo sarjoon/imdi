@@ -6,7 +6,7 @@ imdi:
       product: Equity
       data-type: Price
       market: US
-      catalog: classpath:mappings/bloomberg/catalog-main.json
+      catalog: classpath:mappings/bloomberg/catalog.json
       field-list: classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv
       file-layout: classpath:mappings/bloomberg/files/equity-price.yml
       select-sql: classpath:sql/source/equity-select.sql
@@ -19,7 +19,7 @@ imdi:
       product: Equity
       data-type: Price
       market: AP
-      catalog: classpath:mappings/bloomberg/catalog-main.json
+      catalog: classpath:mappings/bloomberg/catalog.json
       field-list: classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv
       file-layout: classpath:mappings/bloomberg/files/equity-price.yml
       select-sql: classpath:sql/source/equity-select.sql
@@ -32,7 +32,7 @@ imdi:
       product: Equity
       data-type: Price
       market: EU
-      catalog: classpath:mappings/bloomberg/catalog-main.json
+      catalog: classpath:mappings/bloomberg/catalog.json
       field-list: classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv
       file-layout: classpath:mappings/bloomberg/files/equity-price.yml
       select-sql: classpath:sql/source/equity-select.sql

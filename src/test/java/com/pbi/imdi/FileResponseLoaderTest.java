@@ -23,16 +23,16 @@ class FileResponseLoaderTest {
         var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources, properties);
         Path input = response(true);
         Map<String, Object> params = parameters(input);
-        assertThat(loader.load(params, feed).records()).isEqualTo(10);
+        assertThat(loader.load(params, feed).records()).isEqualTo(17);
         Path folder = temporary.resolve("results/equity-price-eu-20240202");
-        assertThat(Files.readString(folder.resolve("stock-ask-price.output")))
+        assertThat(Files.readString(folder.resolve("StockPrice.output")))
                 .contains("DAT EUR;675022;XETR;KEEP_DV;28/06/2021;213.85;KEEP_DV;BLOOMBERG;PX_ASK;;;");
-        assertThat(Files.readString(folder.resolve("Chrono_Beta.output")))
+        assertThat(Files.readString(folder.resolve("StockChrono.output")))
                 .contains("DAT EUR;675022;3;KEEP_DV;BLOOMBERG;02/02/2024;1.131;;;");
-        assertThat(loader.load(params, feed).records()).isEqualTo(10);
+        assertThat(loader.load(params, feed).records()).isEqualTo(17);
         verify(jdbc, times(2)).query(anyString(), anyMap(), org.mockito.ArgumentMatchers.<RowMapper<String>>any());
         verifyNoMoreInteractions(jdbc);
-        Files.writeString(folder.resolve("stock-ask-price.output"), "existing changed content");
+        Files.writeString(folder.resolve("StockPrice.output"), "existing changed content");
         assertThatThrownBy(() -> loader.load(params, feed)).hasMessageContaining("refusing replacement");
     }
     @Test void truncatedInputPublishesNothing() throws Exception {
@@ -57,19 +57,19 @@ class FileResponseLoaderTest {
         var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources, properties);
         var params = parameters(response(true));
         loader.load(params, feed);
-        assertThat(Files.readString(temporary.resolve("results/equity-price-eu-20240202/stock-ask-price.output")))
+        assertThat(Files.readString(temporary.resolve("results/equity-price-eu-20240202/StockPrice.output")))
                 .contains(";GLOBAL;");
         Files.writeString(csv, "table,input,output\nBBExchange,GY,CHANGED\n");
         feed.setResultFolder(temporary.resolve("next-run"));
         loader.load(params, feed);
-        assertThat(Files.readString(temporary.resolve("next-run/equity-price-eu-20240202/stock-ask-price.output")))
+        assertThat(Files.readString(temporary.resolve("next-run/equity-price-eu-20240202/StockPrice.output")))
                 .contains(";CHANGED;");
         Path override = temporary.resolve("feed-lookups.csv");
         Files.writeString(override, "table,input,output\nBBExchange,GY,OVERRIDE\n");
         feed.setLookupCsv(override.toUri().toString());
         feed.setResultFolder(temporary.resolve("override-run"));
         loader.load(params, feed);
-        assertThat(Files.readString(temporary.resolve("override-run/equity-price-eu-20240202/stock-ask-price.output")))
+        assertThat(Files.readString(temporary.resolve("override-run/equity-price-eu-20240202/StockPrice.output")))
                 .contains(";OVERRIDE;");
     }
     @Test void rejectsInvalidCsvBeforeDatabaseLookupOrPublication() throws Exception {
@@ -87,7 +87,7 @@ class FileResponseLoaderTest {
     private ImdiProperties.Feed feed() {
         var feed = new ImdiProperties.Feed();
         feed.setProduct("Equity"); feed.setDataType("Price"); feed.setMarket("EU");
-        feed.setCatalog("classpath:mappings/bloomberg/catalog-main.json");
+        feed.setCatalog("classpath:mappings/bloomberg/catalog.json");
         feed.setFieldList("classpath:mappings/bloomberg/Data_Fields/DF_Equity_Price.csv");
         feed.setFileLayout("classpath:mappings/bloomberg/files/equity-price.yml");
         feed.setInstrumentLookupSql("SELECT instrument_id AS instrument_code FROM instruments WHERE bbg_id=:identifier");

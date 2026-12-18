@@ -19,12 +19,15 @@ set -- "$IMDI_HOME"/src/main/java/com/pbi/imdi/transform/*.java \
     "$IMDI_HOME/src/main/java/com/pbi/imdi/BloombergParser.java" \
     "$IMDI_HOME/src/test/java/com/pbi/imdi/transform/TransformationChecks.java" \
     "$IMDI_HOME/src/test/java/com/pbi/imdi/transform/FileOutputChecks.java" \
-    "$IMDI_HOME/src/test/java/com/pbi/imdi/transform/LookupCsvChecks.java"
+    "$IMDI_HOME/src/test/java/com/pbi/imdi/transform/LookupCsvChecks.java" \
+    "$IMDI_HOME/src/test/java/com/pbi/imdi/transform/FullFileChecks.java"
 "$JDK_HOME/bin/javac" --release 11 -cp "$CHECK_HOME/snakeyaml.jar" -d "$CHECK_HOME/classes" "$@"
 CP="$CHECK_HOME/snakeyaml.jar$CP_SEPARATOR$CHECK_HOME/classes"
 case "$(uname -s)" in
     MINGW*|MSYS*|CYGWIN*) CP="$(cygpath -w "$CHECK_HOME/snakeyaml.jar");$(cygpath -w "$CHECK_HOME/classes")" ;;
 esac
 "$JDK_HOME/bin/java" -cp "$CP" com.pbi.imdi.transform.TransformationChecks "$IMDI_HOME/src/main/resources/mappings/bloomberg/catalog.json"
-"$JDK_HOME/bin/java" -cp "$CP" com.pbi.imdi.transform.FileOutputChecks "$IMDI_HOME/src/main/resources/mappings/bloomberg/catalog-main.json"
+"$JDK_HOME/bin/java" -cp "$CP" com.pbi.imdi.transform.FileOutputChecks "$IMDI_HOME/src/main/resources/mappings/bloomberg/catalog.json"
 "$JDK_HOME/bin/java" -cp "$CP" com.pbi.imdi.transform.LookupCsvChecks "$IMDI_HOME/src/main/resources/mappings/bloomberg/catalog.json" "$IMDI_HOME/config/lookups.csv"
+
+"$JDK_HOME/bin/java" -cp "$CP" com.pbi.imdi.transform.FullFileChecks "$IMDI_HOME"
