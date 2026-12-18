@@ -1,0 +1,12 @@
+MSG AAAHOME is /app/PBISG/aaa/current
+MSG Executing /app/PBISG/aaa/current/bin/AIX/aaa_imp -SU_PWUI_SERV01 -Upbd
+MSG pbd, PBIUSG07, 2024/02/02 16:00:09, <stdin>:0 : opening <stdin>
+FLH
+REM CR STP, F2B GTD: Update of UDF ud_pv_op_client_f = 1 for processed Yield Enhanced Structures
+SET DATAFORMAT DELIMITED
+SET SEPARATOR ;
+SET DATEFORMAT DD-MM-YYYY
+CMD UPDATE ext_operation
+ATT code DISCARD ud_pv_op_client_f
+
+MSG pbd, PBIUSG07, 2024/02/02 16:00:09, <stdin>:8 : closing <stdin>
