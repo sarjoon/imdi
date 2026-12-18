@@ -1,0 +1,22 @@
+MSG AAAHOME is /app/PBISG/aaa/current
+MSG Executing /app/PBISG/aaa/current/bin/AIX/aaa_imp -SU_PWUI_SERV01 -Upbd
+MSG pbd, PBIUSG07, 2024/02/02 16:01:10, <stdin>:0 : opening <stdin>
+FLH
+REM CR STP, B2F GTD: Update of Operation Status to Confirmed for successfully processed Yield Enhanced Structures
+SET DATAFORMAT DELIMITED
+SET SEPARATOR ;
+SET DATEFORMAT DD-MM-YYYY
+CMD UPDATE ext_operation
+ATT code status_e DISCARD
+
+
+
+FLH
+REM CR STP, B2F GTD: Update of Operation Status to 'Return to RM' and ud_memo_printed_f = 0 for unsuccessfully processed Yield Enhanced Structures
+SET DATAFORMAT DELIMITED
+SET SEPARATOR ;
+SET DATEFORMAT DD-MM-YYYY
+CMD UPDATE ext_operation
+ATT code status_e ud_pv_op_client_f
+
+MSG pbd, PBIUSG07, 2024/02/02 16:01:10, <stdin>:18 : closing <stdin>
