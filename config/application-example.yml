@@ -1,6 +1,7 @@
 # Twenty configurable source feeds. Response loading requires a confirmed file-layout.
 # Stock price layouts are supplied; other layouts must be configured before load-response.
 imdi:
+  lookup-csv: file:./config/lookups.csv
   feeds:
     bonds-price-us:
       product: Bonds

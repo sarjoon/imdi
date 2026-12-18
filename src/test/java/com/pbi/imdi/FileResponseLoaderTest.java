@@ -20,7 +20,7 @@ class FileResponseLoaderTest {
         var resources = new DefaultResourceLoader();
         var properties = new ImdiProperties();
         var feed = feed(); properties.getFeeds().put("equity-price-eu", feed);
-        var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources);
+        var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources, properties);
         Path input = response(true);
         Map<String, Object> params = parameters(input);
         assertThat(loader.load(params, feed).records()).isEqualTo(10);
@@ -41,9 +41,48 @@ class FileResponseLoaderTest {
                 .thenReturn(List.of("675022"));
         var resources = new DefaultResourceLoader(); var properties = new ImdiProperties();
         var feed = feed(); properties.getFeeds().put("equity-price-eu", feed);
-        var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources);
+        var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources, properties);
         assertThatThrownBy(() -> loader.load(parameters(response(false)), feed)).hasMessageContaining("Incomplete");
         try (var paths = Files.list(temporary.resolve("results"))) { assertThat(paths.count()).isZero(); }
+    }
+    @Test void reloadsGlobalCsvAndSupportsFeedOverride() throws Exception {
+        var jdbc = mock(NamedParameterJdbcTemplate.class);
+        when(jdbc.query(anyString(), anyMap(), org.mockito.ArgumentMatchers.<RowMapper<String>>any()))
+                .thenReturn(List.of("675022"));
+        var resources = new DefaultResourceLoader(); var properties = new ImdiProperties();
+        var feed = feed(); properties.getFeeds().put("equity-price-eu", feed);
+        Path csv = temporary.resolve("lookups.csv");
+        Files.writeString(csv, "table,input,output\nBBExchange,GY,GLOBAL\n");
+        properties.setLookupCsv(csv.toUri().toString());
+        var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources, properties);
+        var params = parameters(response(true));
+        loader.load(params, feed);
+        assertThat(Files.readString(temporary.resolve("results/equity-price-eu-20240202/stock-ask-price.output")))
+                .contains(";GLOBAL;");
+        Files.writeString(csv, "table,input,output\nBBExchange,GY,CHANGED\n");
+        feed.setResultFolder(temporary.resolve("next-run"));
+        loader.load(params, feed);
+        assertThat(Files.readString(temporary.resolve("next-run/equity-price-eu-20240202/stock-ask-price.output")))
+                .contains(";CHANGED;");
+        Path override = temporary.resolve("feed-lookups.csv");
+        Files.writeString(override, "table,input,output\nBBExchange,GY,OVERRIDE\n");
+        feed.setLookupCsv(override.toUri().toString());
+        feed.setResultFolder(temporary.resolve("override-run"));
+        loader.load(params, feed);
+        assertThat(Files.readString(temporary.resolve("override-run/equity-price-eu-20240202/stock-ask-price.output")))
+                .contains(";OVERRIDE;");
+    }
+    @Test void rejectsInvalidCsvBeforeDatabaseLookupOrPublication() throws Exception {
+        var jdbc = mock(NamedParameterJdbcTemplate.class);
+        var resources = new DefaultResourceLoader(); var properties = new ImdiProperties();
+        var feed = feed(); properties.getFeeds().put("equity-price-eu", feed);
+        Path csv = temporary.resolve("conflict.csv");
+        Files.writeString(csv, "table,input,output\nBBExchange,GY,XETR\nBBExchange,GY,CONFLICT\n");
+        properties.setLookupCsv(csv.toUri().toString());
+        var loader = new FileResponseLoader(jdbc, new FeedRegistry(properties, resources), resources, properties);
+        assertThatThrownBy(() -> loader.load(parameters(response(true)), feed)).hasMessageContaining("Conflicting duplicate");
+        verifyNoInteractions(jdbc);
+        assertThat(temporary.resolve("results")).doesNotExist();
     }
     private ImdiProperties.Feed feed() {
         var feed = new ImdiProperties.Feed();

@@ -59,6 +59,10 @@ public final class WorkbookCatalog {
         return new WorkbookCatalog(Collections.unmodifiableMap(groups), Collections.unmodifiableMap(lookups));
     }
     public Set<String> datasets() { return datasets.keySet(); }
+    /** An explicitly configured CSV replaces the embedded lookup snapshot in full. */
+    public WorkbookCatalog withLookupCsv(InputStream input) throws java.io.IOException {
+        return new WorkbookCatalog(datasets, LookupCsv.read(input));
+    }
     public List<Rule> rules(String dataset) {
         List<Rule> result = datasets.get(dataset);
         if (result == null) throw new IllegalArgumentException("Unknown workbook dataset: " + dataset);

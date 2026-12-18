@@ -4,6 +4,8 @@ Spring Batch application launched by Control-M. It selects securities from a dat
 
 ## Configuration
 
+Lookup values are maintained in external `config/lookups.csv`, selected by `imdi.lookup-csv` in the example configurations. Edits take effect on the next response-processing run without rebuilding the JAR. See [lookup maintenance and validation](docs/lookup-maintenance.md).
+
 `config/application-example.yml` retains all 20 source feeds. The three regional equity-price feeds include confirmed file layouts; other feeds require a file-layout before response loading. `config/application-file-output.yml` is a smaller example containing only those three equity-price feeds. Replace the source and instrument lookup SELECT templates with production queries. Supply `IMDI_DB_URL`, `IMDI_DB_USER` and `IMDI_DB_PASSWORD` through the deployment environment. Install the standard Spring Batch metadata schema before production use; automatic schema initialization is disabled.
 
 Each feed configures product, data-type, market, source SELECT, instrument lookup SELECT, catalog, Data_Fields list, output layout, null markers and local folders. There is one output path: transformed local files. No transformation-mode setting is required.
@@ -16,6 +18,8 @@ Each feed configures product, data-type, market, source SELECT, instrument looku
 - `scripts/run-imdi.ps1` and `scripts/run-imdi.sh`: Control-M launchers.
 
 ## Run
+
+POSIX shell equivalents are available for all PowerShell utilities. See [shell scripts and prerequisites](docs/shell-scripts.md).
 
 ```powershell
 .\scripts\run-imdi.ps1 --spring.config.additional-location=file:./config/application-example.yml --job=generate-soi --feed=equity-price-eu --businessDate=2024-02-02

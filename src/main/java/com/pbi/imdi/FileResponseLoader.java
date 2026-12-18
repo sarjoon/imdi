@@ -17,9 +17,11 @@ public final class FileResponseLoader {
     private final NamedParameterJdbcTemplate jdbc;
     private final FeedRegistry feeds;
     private final ResourceLoader resources;
+    private final ImdiProperties properties;
     public FileResponseLoader(NamedParameterJdbcTemplate jdbc, FeedRegistry feeds,
-                              ResourceLoader resources) {
+                              ResourceLoader resources, ImdiProperties properties) {
         this.jdbc = jdbc; this.feeds = feeds; this.resources = resources;
+        this.properties = properties;
     }
     private InputStream open(String location) throws IOException {
         if (location == null || !(location.startsWith("file:") || location.startsWith("classpath:")))
@@ -30,6 +32,10 @@ public final class FileResponseLoader {
     public ProcessingResult load(Map<String, Object> parameters, ImdiProperties.Feed feed) throws IOException {
         WorkbookCatalog catalog;
         try (InputStream input = open(feed.getCatalog())) { catalog = WorkbookCatalog.load(input); }
+        String csv = feed.getLookupCsv() == null ? properties.getLookupCsv() : feed.getLookupCsv();
+        if (csv != null) {
+            try (InputStream input = open(csv)) { catalog = catalog.withLookupCsv(input); }
+        }
         Set<String> requested = new LinkedHashSet<>();
         try (InputStream input = open(feed.getFieldList())) {
             String[] lines = new String(input.readAllBytes(), StandardCharsets.UTF_8).replace("\uFEFF", "").split("[\\r\\n]+");

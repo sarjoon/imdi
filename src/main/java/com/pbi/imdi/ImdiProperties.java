@@ -7,6 +7,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties("imdi")
 public class ImdiProperties {
+    private String lookupCsv;
+    public String getLookupCsv() { return lookupCsv; }
+    public void setLookupCsv(String value) { lookupCsv = value; }
     private Path outbound = Path.of("work/outbound");
     private Map<String, Feed> feeds = new LinkedHashMap<>();
     public Path getOutbound() { return outbound; }
@@ -15,6 +18,9 @@ public class ImdiProperties {
     public void setFeeds(Map<String, Feed> value) { feeds = value; }
 
     public static class Feed {
+        private String lookupCsv;
+        public String getLookupCsv() { return lookupCsv; }
+        public void setLookupCsv(String value) { lookupCsv = value; }
         private String fieldList;
         private String fileLayout;
         private Path resultFolder = Path.of("work/results");
